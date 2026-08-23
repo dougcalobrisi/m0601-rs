@@ -5,7 +5,9 @@
 use std::time::{Duration, Instant};
 
 use m0601::protocol::{drive_floor, frame_velocity};
-use m0601::{Bus, M0601, MockTransport, Mode, PositionAccumulator, PositionMirror, bus_period};
+use m0601::{
+    Bus, Fleet, M0601, MockTransport, Mode, PositionAccumulator, PositionMirror, bus_period,
+};
 
 fn query_example() -> m0601::Result<()> {
     let mut motor = M0601::open("/dev/ttyUSB0", 0x01, Duration::from_millis(150))?;
@@ -71,6 +73,26 @@ fn multi_motor_example() -> m0601::Result<()> {
     }
     let guard = bus.clone(); // e.g. for a stop guard / signal handler
     guard.safe_stop_all(&ids);
+    Ok(())
+}
+
+fn fleet_example() -> m0601::Result<()> {
+    let mut wheels = Vec::new();
+    let mut fleet = Fleet::new();
+    for port in [
+        "/dev/ttyUSB0",
+        "/dev/ttyUSB1",
+        "/dev/ttyUSB2",
+        "/dev/ttyUSB3",
+    ] {
+        let bus = Bus::open(port, Duration::from_millis(150))?;
+        wheels.push(bus.motor(1)?); // one motor per bus: every id can be 1
+        fleet.push(bus, [1]);
+    }
+    let _stop = fleet.stop_guard(); // drop = safe_stop_all on all four buses, concurrently
+    fleet.set_mode_all(Mode::Velocity)?;
+    let signal_handler_fleet = fleet.clone(); // clones share the ports
+    signal_handler_fleet.safe_stop_all();
     Ok(())
 }
 

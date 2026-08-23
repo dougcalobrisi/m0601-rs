@@ -16,7 +16,7 @@
 
 use std::time::{Duration, Instant};
 
-use m0601::{Bus, M0601, Mode, SerialTransport, bus_period, drive_floor};
+use m0601::{Bus, Fleet, M0601, Mode, SerialTransport, bus_period, drive_floor};
 
 /// Enforced idle gap between frames, tightened from the 2.5 ms default so the
 /// cycle below fits. The default's turnaround allowance is an estimate; a real
@@ -38,19 +38,6 @@ const WHEELS: [(u8, bool); 4] = [
     (4, true),  // rear-right   (mirrored)
 ];
 
-/// Stops every wheel when dropped — armed BEFORE the first drive frame, so a
-/// `?` early-return or a panic still lands on a bus-wide stop.
-struct StopGuard {
-    bus: Bus<SerialTransport>,
-    ids: Vec<u8>,
-}
-
-impl Drop for StopGuard {
-    fn drop(&mut self) {
-        self.bus.safe_stop_all(&self.ids);
-    }
-}
-
 fn main() -> m0601::Result<()> {
     let Some(port) = std::env::args().nth(1) else {
         eprintln!("usage: four_wheel_minimal <serial-port>   e.g. /dev/ttyUSB0");
@@ -70,12 +57,12 @@ fn main() -> m0601::Result<()> {
         .map(|&(id, mirror)| bus.motor(id).map(|m| m.mirrored(mirror)))
         .collect::<m0601::Result<_>>()?;
 
-    // Arm the stop guard before anything moves, then switch the group into
-    // velocity mode.
-    let _stop = StopGuard {
-        bus: bus.clone(),
-        ids: ids.clone(),
-    };
+    // Arm the stop guard before anything moves, so a `?` early-return or a
+    // panic still lands on a bus-wide stop. The crate's `StopGuard` works
+    // over a `Fleet`; a fleet of this one bus sends exactly the frames
+    // `bus.safe_stop_all(&ids)` would. Then switch the group into velocity
+    // mode.
+    let _stop = Fleet::new().with_bus(bus.clone(), ids.clone()).stop_guard();
     bus.set_mode_all(&ids, Mode::Velocity)?;
 
     // Drive all four at 60 RPM for one second, resending every ~20 ms (the

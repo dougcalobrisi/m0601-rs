@@ -36,7 +36,8 @@ group stops and left/right mirroring built in. → [Library guide]({{< relref "d
 ### Read working code
 
 `m0601/examples/four_wheel_minimal.rs` is the whole driver on one screen — a bus,
-four mirrored handles, a stop guard, a 50 Hz loop. `m0601-quad` is that same wiring
+four mirrored handles, a stop guard, a 50 Hz loop; `four_wheel_one_per_bus.rs` is the
+same loop with an adapter per wheel. `m0601-quad` is that same wiring
 grown into a real skid-steer rover, and its `--dry-run` mode runs with no hardware.
 → [Sample code]({{< relref "docs/samples" >}})
 

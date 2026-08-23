@@ -232,6 +232,13 @@ arm a stop guard, run a drive→poll→stop cycle, no TUI or scheduler in the wa
 cargo run --example four_wheel_minimal -- /dev/ttyUSB0
 ```
 
+If every wheel has its own adapter instead, `four_wheel_one_per_bus` is the same loop
+over four ports, with a `Fleet` stopping all four buses in step:
+
+```console
+cargo run --example four_wheel_one_per_bus -- /dev/ttyUSB0 /dev/ttyUSB1 /dev/ttyUSB2 /dev/ttyUSB3
+```
+
 `m0601-quad` is that same wiring grown into a real application. It drives four
 wheels as one skid-steer rover and doubles as
 the reference implementation for multi-motor use of the library: a

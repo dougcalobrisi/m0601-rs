@@ -9,7 +9,33 @@ lockstep; `m0601-quad` is a sample and is not published.
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- **`Fleet`: group operations across several physical buses.** `safe_stop_all` and
+  `set_mode_all` only reach the motors on their own `Bus`; a machine with an adapter
+  per wheel had to call them bus after bus, so four wheels stopped in ~1.2 s and out of
+  step — the one-at-a-time yaw the single-bus stop exists to avoid. `Fleet` holds
+  several buses with their motor ids and runs both operations on all of them
+  concurrently (one scoped thread per bus), so N buses stop in nominally the same
+  ~300 ms as one — nominal because several adapters on one host are unmeasured. Same
+  contracts as the single-bus calls (the stop never fails or panics; the mode switch
+  validates every id on every bus before sending anything), with one difference:
+  `set_mode_all` runs every bus to completion but reports only the first failing bus's
+  error in insertion order. `Clone` like `Bus`, and a fleet of one bus sends exactly
+  the frames that bus would. Covered by `m0601/tests/fleet.rs`.
+
+- **`StopGuard`: the crate now ships the drop-to-stop guard.** Every example and the
+  rover app hand-rolled the same `impl Drop { safe_stop_all }` struct; `m0601::StopGuard`
+  (or `fleet.stop_guard()`) replaces all three copies, so the arm-before-the-first-frame
+  contract lives in one place.
+
+- **`four_wheel_one_per_bus` example.** `four_wheel_minimal` with one RS485 adapter per
+  wheel: four `Bus::open`s, a `Fleet` in the stop guard, a per-bus budget assertion,
+  and one drive → poll thread per bus, so every wheel is polled every cycle. The first
+  wheel to fail raises a shared cancel flag, so the other three leave their loops within
+  one cycle instead of driving against a coasting corner. Prints usage and exits
+  cleanly with no arguments, so CI builds it without hardware; any other count than
+  four ports exits with status 2.
 
 ## [0.1.1] — 2026-08-21
 

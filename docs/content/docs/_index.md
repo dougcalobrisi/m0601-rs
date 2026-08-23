@@ -24,7 +24,7 @@ motor, and it points at the right track for what you're doing.
 - **[CLI guide]({{< relref "cli" >}})** — a detailed page per subcommand.
 - **[Library guide]({{< relref "library" >}})** — calling `m0601` from Rust.
 - **[Sample code]({{< relref "samples" >}})** — the runnable code in this repo:
-  `four_wheel_minimal.rs` and the `m0601-quad` rover app.
+  `four_wheel_minimal.rs`, `four_wheel_one_per_bus.rs`, and the `m0601-quad` rover app.
 - **[Concepts]({{< relref "concepts" >}})** — the design notes: why the driver behaves
   the way it does.
 - **[Protocol reference]({{< relref "protocol" >}})** — the wire format, byte by byte,
