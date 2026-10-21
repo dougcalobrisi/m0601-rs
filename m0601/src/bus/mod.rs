@@ -22,14 +22,17 @@
 //!
 //! The module is split by concern: `timing` holds the tunable [`BusTiming`]
 //! and the [`bus_period`] budget, `pacing` the shared port and the
-//! idle-gap/round primitives, and `motor` the per-motor [`M0601`] handle.
+//! idle-gap/round primitives, `motor` the per-motor [`M0601`] handle, and
+//! `fleet` the multi-bus [`Fleet`].
 //! This file keeps the [`Bus`] itself — the port owner and the bus-wide
 //! operations (scan, set-ID, group stop/mode).
 
+mod fleet;
 mod motor;
 mod pacing;
 mod timing;
 
+pub use fleet::{Fleet, StopGuard};
 pub use motor::{M0601, PositionMirror};
 pub use timing::{BusTiming, DEFAULT_DRIVE_ACCEL, DEFAULT_MIN_GAP, bus_period};
 
@@ -75,6 +78,10 @@ pub struct ScanReport {
 /// unaddressed too, which is exactly why it demands a single motor on the
 /// bus). Per-motor operations live on the [`M0601`] handles minted by
 /// [`motor`](Self::motor).
+///
+/// One `Bus` is one serial port. For a machine with several adapters (say,
+/// one per wheel), group the buses in a [`Fleet`] so the bus-wide stop and
+/// mode operations run on all of them at once.
 pub struct Bus<T: Transport = SerialTransport> {
     port: Arc<Mutex<Port<T>>>,
     timeout: Duration,

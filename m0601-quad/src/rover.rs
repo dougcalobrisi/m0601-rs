@@ -3,7 +3,7 @@
 
 use std::time::Duration;
 
-use m0601::{Bus, M0601};
+use m0601::{Bus, Fleet, M0601, StopGuard};
 
 use crate::config::Config;
 
@@ -47,27 +47,12 @@ pub fn open(cfg: &Config) -> m0601::Result<Rover> {
 }
 
 impl Rover {
-    /// A [`StopGuard`] armed on this rover's bus and wheel IDs. Every motion
-    /// path arms one before its first frame, so any exit — `?`, panic, or a
-    /// normal return — lands on a vehicle-wide stop.
+    /// An [`m0601::StopGuard`] armed on this rover's bus and wheel IDs.
+    /// Every motion path arms one before its first frame, so any exit —
+    /// `?`, panic, or a normal return — lands on a vehicle-wide stop.
     pub fn stop_guard(&self) -> StopGuard {
-        StopGuard {
-            bus: self.bus.clone(),
-            ids: self.ids.clone(),
-        }
-    }
-}
-
-/// Stops every wheel when dropped — armed BEFORE the first frame goes
-/// out, so `?`-propagation and panics between "motors moving" and "loop
-/// exited" still land on a vehicle-wide stop.
-pub struct StopGuard {
-    pub bus: Bus,
-    pub ids: Vec<u8>,
-}
-
-impl Drop for StopGuard {
-    fn drop(&mut self) {
-        self.bus.safe_stop_all(&self.ids);
+        Fleet::new()
+            .with_bus(self.bus.clone(), self.ids.clone())
+            .stop_guard()
     }
 }

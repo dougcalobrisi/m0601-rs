@@ -91,6 +91,35 @@ telling the other motors to stop" beats bailing on the first error. `Bus` is `Cl
 so a signal handler or stop guard can hold its own handle to the same port and stop
 everything from there.
 
+### Several buses
+
+The same reasoning applies one level up. If each wheel has its *own* adapter — four
+`/dev/tty…` ports, one motor each — then `safe_stop_all` on each bus in turn is the
+one-at-a-time bug again, only per bus: ~300 ms times four, with the wheels decelerating
+out of step. `Fleet` groups the buses and runs the stop (or mode switch) on all of them
+at once, one thread per bus, so the fleet stops in nominally the same ~300 ms as a
+single bus (nominal: several USB-serial adapters on one host are unmeasured).
+
+```rust
+let mut wheels = Vec::new();
+let mut fleet = Fleet::new();
+for port in ["/dev/ttyUSB0", "/dev/ttyUSB1", "/dev/ttyUSB2", "/dev/ttyUSB3"] {
+    let bus = Bus::open(port, Duration::from_millis(150))?;
+    wheels.push(bus.motor(1)?);   // one motor per bus: every id can be 1
+    fleet.push(bus, [1]);
+}
+let _stop = fleet.stop_guard();   // drop = safe_stop_all on all four buses, concurrently
+fleet.set_mode_all(Mode::Velocity)?;
+```
+
+`fleet.stop_guard()` returns the crate's `StopGuard`, whose `Drop` is `safe_stop_all`
+over the whole fleet; arm it before the first drive frame. A fleet of one bus sends
+exactly the frames that bus would (the fleet op spawns a thread to do it, and
+`set_mode_all` reports only the first failing bus's error). One member per physical
+port: several motors on one port go in that member's id list, where the bus stops them
+in step — pushing the same port twice makes its two sequences contend for one wire. See
+[`four_wheel_one_per_bus.rs`]({{< relref "../samples/examples" >}}) for the full loop.
+
 ## Budgeting the bus
 
 Each motor needs *its* drive frame at ≥50 Hz, so N motors put at least N×50 frames a

@@ -106,7 +106,8 @@ They run in reading order, in four groups.
 
 For working code rather than snippets, see
 [Sample code]({{< relref "../samples" >}}) — `four_wheel_minimal.rs` is this
-whole guide in about fifty lines.
+whole guide in about fifty lines, and `four_wheel_one_per_bus.rs` is the same loop with
+one adapter per wheel.
 
 > [!NOTE]
 > The snippets across these pages mirror
