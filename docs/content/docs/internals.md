@@ -3,8 +3,6 @@ title: Internals
 weight: 110
 ---
 
-# Internals
-
 For contributors and the curious: how the crate is put together, and why it's shaped
 that way. None of this is needed to *use* the driver — it's the map you'd want before
 changing it.
@@ -22,7 +20,7 @@ performs the actual sleep *outside* the lock, so one motor's mode-switch sequenc
 doesn't stall another motor's 50 Hz loop — and under the mock, "sleeps" are free, so
 loop tests run instantly instead of in real milliseconds.
 
-`send_recv` is where the [latency]({{< relref "concepts/latency" >}}) work lives: it
+`send_recv` is where the [latency](concepts/latency.md) work lives: it
 writes, waits, then reads exactly the bytes the OS says are buffered rather than
 issuing a blocking read, treating `TimedOut` as "no more data." That's what keeps a
 silent motor from adding the full port timeout to a real-time cycle.
@@ -77,7 +75,7 @@ unsafe-free.
 ## Doc compile checks
 
 The Rust snippets in this site and the doc comments aren't decoration — they're
-compiled. [`m0601/examples/usage_doc_check.rs`]({{< relref "samples/examples" >}}) is a
+compiled. [`m0601/examples/usage_doc_check.rs`](samples/examples.md) is a
 real example the CI builds, and the
 frame-level claims in `protocol.rs` are backed by doctests with exact expected bytes
 (and the `parse_feedback` double-decode is a deliberate regression guard against the
@@ -105,7 +103,7 @@ docs/         this site (Hugo + hugo-book)
 ```
 
 `m0601-quad` is not published: it's the reference implementation you clone and read,
-not a dependency. See [the sample app]({{< relref "samples/quad" >}}).
+not a dependency. See [the sample app](samples/quad.md).
 
 This site is the canonical documentation. The root `README.md` is the project's
 landing page; `USAGE.md` and `PROTOCOL.md` are short pointers into these pages, kept

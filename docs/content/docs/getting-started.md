@@ -3,10 +3,8 @@ title: Getting started
 weight: 10
 ---
 
-# Getting started
-
 This page gets you built, wired, and permitted. If you'd rather learn by doing,
-the [first-spin tutorial]({{< relref "tutorial" >}}) covers the same ground with a
+the [first-spin tutorial](tutorial.md) covers the same ground with a
 motor actually turning.
 
 ## Build & install
@@ -17,7 +15,7 @@ is portable, but the device paths and the `dialout` group below are Linux-isms.
 
 On the hardware side: **18 V DC** motor power and a USB–RS485 adapter. DFRobot ships
 the RainbowLink TEL0185; any decent FTDI-based dongle works, and an FTDI one lets the
-driver fix the [latency timer]({{< relref "concepts/latency" >}}) for you.
+driver fix the [latency timer](concepts/latency.md) for you.
 
 ```sh
 git clone https://github.com/dougcalobrisi/m0601-rs.git
@@ -28,7 +26,7 @@ cargo install --path m0601-cli     # or drop `m0601` into ~/.cargo/bin
 
 The install builds the `m0601-cli` crate, whose binary is named `m0601`. The
 library crate (also `m0601`) is a separate workspace member you depend on from your
-own project — see the [library guide]({{< relref "library" >}}).
+own project — see the [library guide](library/_index.md).
 
 ## Wiring
 
@@ -80,11 +78,11 @@ connection, and they're valid before *or* after the subcommand:
 | `--timeout` | `0.15` | reply wait, in seconds |
 
 The accepted ranges (and the validation rules behind them) live in the
-[CLI overview]({{< relref "cli" >}}).
+[CLI overview](cli/_index.md).
 
 Motors ship at ID `0x01`, so the defaults Just Work for a single fresh motor. Once
 you have more than one on the bus, give each a unique address with
-[`set-id`]({{< relref "cli/set-id" >}}) — one at a time, for reasons that page
+[`set-id`](cli/set-id.md) — one at a time, for reasons that page
 explains.
 
 ## Sanity check
@@ -97,4 +95,4 @@ m0601 scan
 
 A motor should show up within a couple of seconds. If it doesn't, work back through
 the wiring above (start with the A/B swap), then see
-[Troubleshooting]({{< relref "troubleshooting" >}}).
+[Troubleshooting](troubleshooting.md).

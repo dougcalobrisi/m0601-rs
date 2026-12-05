@@ -3,8 +3,6 @@ title: Stopping safely
 weight: 4
 ---
 
-# Stopping safely
-
 Stopping a motor sounds like it should be the easy part — send zero. It isn't,
 because on this motor zero doesn't mean what you'd assume, and because a stop often
 has to run from the worst possible moment: a panic, a signal, a dropped connection.

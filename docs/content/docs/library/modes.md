@@ -3,8 +3,6 @@ title: Modes
 weight: 3
 ---
 
-# Modes
-
 The motor runs one control loop at a time, and the active mode decides how it reads
 the 16-bit value in a drive frame. Switch with `set_mode`, then drive:
 
@@ -46,5 +44,5 @@ one — an unknown speed is not a slow speed.
 **Zero means three different things.** In velocity mode a zero setpoint stops the
 wheel; in position mode it commands a move to 0°; in current mode it commands zero
 torque, which is a coast. This is the single most important fact about the mode
-system, and it's why [`safe_stop`]({{< relref "drive-loops" >}}) forces velocity mode
+system, and it's why [`safe_stop`](drive-loops.md) forces velocity mode
 before sending zero.

@@ -3,8 +3,6 @@ title: raw
 weight: 7
 ---
 
-# `raw` — send an arbitrary frame
-
 ```sh
 m0601 raw "01 74 00 00 00 00 00 00 00"       # 9 bytes: CRC appended for you
 m0601 raw "01 74 00 00 00 00 00 00 00 FF"    # 10 bytes: sent exactly as typed
@@ -13,8 +11,7 @@ m0601 raw --yes "01 64 00 64 00 00 03 00 00" # a drive frame — needs --yes
 
 `raw` is the protocol workbench. It sends bytes you specify and prints what comes
 back, decoding the reply when the command you sent is one that elicits telemetry.
-Use it to poke at the protocol, reproduce a frame from the [reference]({{< relref
-"../protocol" >}}), or test how the motor reacts to something deliberately malformed.
+Use it to poke at the protocol, reproduce a frame from the [reference](../protocol.md), or test how the motor reacts to something deliberately malformed.
 
 ## Options
 
@@ -49,8 +46,7 @@ RX: 01 02 FF F9 00 00 1E BB 00 5F
 
 `raw` only decodes when the frame you sent was a telemetry-eliciting command, and it
 decodes using the correct layout for *that* command — a query reply and a drive reply
-are laid out differently ([Telemetry and echo]({{< relref
-"../concepts/telemetry-and-echo" >}})). A frame that draws no reply prints `RX: (no
+are laid out differently ([Telemetry and echo](../concepts/telemetry-and-echo.md)). A frame that draws no reply prints `RX: (no
 response)` and exits successfully; that's a normal outcome for a bus with nothing at
 the address.
 
@@ -85,7 +81,7 @@ byte is `0x64`:
 That is not an over-reach. `raw` sends the bytes *you* typed, and `C8 64` with a
 non-zero value in bytes 2–3 is a drive command addressed to **every motor on the
 bus**. There is no way to gate the harmless broadcast query without also ungating
-that, so the whole command byte is gated. Use [`scan`]({{< relref "scan" >}}) when you
+that, so the whole command byte is gated. Use [`scan`](scan.md) when you
 just want the broadcast query — that is what it does, without the sharp edge.
 
 Everything else needs no flag: the `0x74` feedback query, the set-ID frame (its byte 1
@@ -119,16 +115,16 @@ mode switch leaves the motor armed even after the frame itself has been forgotte
 bytes **once** and does not loop, so it can't sustain motion — a drive frame moves
 the wheel for one cycle and then it coasts. There is **no position-mode pre-flight
 check**, so nothing stops you from switching a spinning wheel into position mode the
-way [`drive position`]({{< relref "drive" >}}) would. And `--id` does **not** rewrite
+way [`drive position`](drive.md) would. And `--id` does **not** rewrite
 the bytes you typed: byte 0 of the frame is whatever you put there, whatever the
 global flag says.
 
-Reach for [`drive`]({{< relref "drive" >}}) or [`control`]({{< relref "control" >}})
+Reach for [`drive`](drive.md) or [`control`](control.md)
 for anything you actually want to move safely; keep `raw` for inspection and protocol
 work.
 
 ## See also
 
-- [Protocol reference]({{< relref "../protocol" >}}) — every frame, byte by byte.
-- [Internals]({{< relref "../internals" >}}) — the frame builders `raw` sits on top
+- [Protocol reference](../protocol.md) — every frame, byte by byte.
+- [Internals](../internals.md) — the frame builders `raw` sits on top
   of.

@@ -3,8 +3,6 @@ title: Crate examples
 weight: 1
 ---
 
-# Crate examples
-
 Two files, with very different jobs. One is meant to be read and run; the other
 exists only to be compiled.
 
@@ -25,7 +23,7 @@ touches every part of the multi-motor API in the order you'd meet them:
    bool); 4]` table pairs each RS485 id with whether that corner is a mirror-image
    build, and `bus.motor(id)?.mirrored(mirror)` bakes it in at construction. After
    that line the application never touches a sign again — `+60` means forward on all
-   four. ([Mirroring]({{< relref "../library/multi-motor" >}}).)
+   four. ([Mirroring](../library/multi-motor.md).)
 3. **A stop guard armed *before* the first frame.** A tiny `struct StopGuard { bus,
    ids }` whose `Drop` calls `bus.safe_stop_all(&self.ids)`. Because `Bus` is `Clone`
    it holds its own handle to the same port, and because it's armed before anything
@@ -36,13 +34,13 @@ touches every part of the multi-motor API in the order you'd meet them:
    `bus_period(4, 1, bus.min_gap(), REPLY_WAIT)` — ~17.2 ms at the 2 ms gap and 2 ms
    reply wait — checks the traffic fits inside the 20 ms cycle and that the cycle
    stays at or under `drive_floor()`. Then: drive all four at 60 RPM, resend every
-   ~20 ms (the [50 Hz floor]({{< relref "../concepts/polling-and-failsafe" >}})), and
+   ~20 ms (the [50 Hz floor](../concepts/polling-and-failsafe.md)), and
    poll **one** wheel per cycle round-robin — never substituting a query for a drive
    frame, and never polling all four in one cycle. That is the
-   [bus budget]({{< relref "../library/budgeting" >}}) advice as working code, right
+   [bus budget](../library/budgeting.md) advice as working code, right
    down to the assertion that page recommends.
 
-This is the distilled essence of [`m0601-quad`]({{< relref "quad" >}}) with the TUI,
+This is the distilled essence of [`m0601-quad`](quad.md) with the TUI,
 the logger, and the safety state machine removed, so the driver API is the only thing
 on screen.
 
@@ -73,5 +71,5 @@ documented signature that drifts from the real API breaks the build rather than
 quietly misleading a reader. If you change a public signature, this is the file that
 will tell you which docs to update.
 
-Keep it in sync when you edit the [Library guide]({{< relref "../library" >}}) —
-that's the contract described in [Internals]({{< relref "../internals" >}}).
+Keep it in sync when you edit the [Library guide](../library/_index.md) —
+that's the contract described in [Internals](../internals.md).

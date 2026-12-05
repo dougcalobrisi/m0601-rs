@@ -3,8 +3,6 @@ title: Setpoint shaping
 weight: 65
 ---
 
-# Setpoint shaping
-
 There are four different things in this system that can be called "ramping," and
 they act at different places. Getting them straight is the difference between a
 machine that starts smoothly and one that trips its own overcurrent protection.
@@ -12,7 +10,7 @@ machine that starts smoothly and one that trips its own overcurrent protection.
 ## Firmware-side control loops
 
 The M0601 closes velocity, current, and position **in its own firmware**. Selecting a
-[`Mode`]({{< relref "../library/modes" >}}) chooses *which of the motor's PIDs* your
+[`Mode`](../library/modes.md) chooses *which of the motor's PIDs* your
 drive frame feeds. It does not hand you an open-loop actuator to close a loop around.
 
 This matters because the obvious-sounding advice — "the driver sends the setpoint,
@@ -20,7 +18,7 @@ closed-loop control is yours" — quietly invites a second velocity loop stacked
 of the firmware's, closed over a 50 Hz half-duplex link with no timestamps. That
 oscillates, and the failure is hard to diagnose precisely because the architecture
 sounds like ordinary separation of concerns. Don't re-close what the motor already
-closes. See [Where the driver ends]({{< relref "driver-boundary" >}}) for the full
+closes. See [Where the driver ends](driver-boundary.md) for the full
 three-level split.
 
 ## The three motor-side ramps
@@ -30,9 +28,9 @@ setpoint you last gave it:
 
 | Mechanism | Scope | What it does |
 |---|---|---|
-| `drive_velocity_accel(rpm, accel)` | one call | the frame's `ACCEL` byte; larger is gentler, and `0` is the motor default — [the same ramp as `1`]({{< relref "../protocol" >}}#known-contradictions-between-sources), the steepest there is |
+| `drive_velocity_accel(rpm, accel)` | one call | the frame's `ACCEL` byte; larger is gentler, and `0` is the motor default — [the same ramp as `1`](../protocol.md#known-contradictions-between-sources), the steepest there is |
 | `Bus::with_default_accel(n)` | whole bus | the default every `drive_velocity` uses |
-| `BusTiming::stop_accel` | stops | defaults to `5`, but [measures inert]({{< relref "stopping-safely" >}}) — the byte shapes acceleration only |
+| `BusTiming::stop_accel` | stops | defaults to `5`, but [measures inert](stopping-safely.md) — the byte shapes acceleration only |
 
 ## Host-side ramping: `SlewLimiter`
 
@@ -71,7 +69,7 @@ into every later cycle.
 > [!WARNING]
 > **Stop paths must bypass it.** On an all-stop, a latched fault, or a dead operator
 > link, call `ramp.reset_to(0.0)` and send zero *now*. A fail-safe that ramps is not a
-> fail-safe. → [Stopping safely]({{< relref "stopping-safely" >}})
+> fail-safe. → [Stopping safely](stopping-safely.md)
 
 > [!WARNING]
 > **A held brake must not let it wind up.** While braking, pin it at `reset_to(0.0)`
@@ -79,7 +77,7 @@ into every later cycle.
 > brake commands the fully ramped setpoint in a single step — exactly the lurch the
 > limiter exists to prevent.
 
-Both are lessons [`m0601-quad`]({{< relref "../samples/quad" >}}) learned the hard
+Both are lessons [`m0601-quad`](../samples/quad.md) learned the hard
 way; its pilot uses `SlewLimiter` and keeps three regression tests pinned on this
 behavior.
 
@@ -91,7 +89,7 @@ absolute angle the motor interpolates to on its own, so slewing it commands a
 
 ## Design rationale
 
-The rule of thumb on the [boundary page]({{< relref "driver-boundary" >}}) is *if it's
+The rule of thumb on the [boundary page](driver-boundary.md) is *if it's
 about this motor or this shared wire, it's the driver's job*. The binding constraint on
 setpoint rate-of-change is the motor's 3 A bus-overcurrent trip — a property of this
 motor, not of any particular chassis. Kinematics and outer-loop PID stay out, because

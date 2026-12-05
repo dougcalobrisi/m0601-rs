@@ -1,7 +1,9 @@
 # Documentation site
 
-The `m0601` documentation site, built with [Hugo](https://gohugo.io/) and the
-[hugo-book](https://github.com/alex-shpak/hugo-book) theme.
+The `m0601` documentation site, built with [Hugo](https://gohugo.io/), the
+[hugo-book](https://github.com/alex-shpak/hugo-book) theme and
+[doug-sh-docs](https://github.com/dougcalobrisi/doug-sh-docs), the look shared by the
+doug.sh docs sites. It is served at <https://doug.sh/docs/m0601-rs/>.
 
 **`content/` is the canonical documentation.** The root `README.md` is the project's
 landing page; `USAGE.md` and `PROTOCOL.md` are pointers into `content/`, kept so
@@ -16,19 +18,36 @@ and behavior changes still need a deliberate pass over `content/docs/cli/`.
 
 ## Prerequisites
 
-- **Hugo extended** ≥ 0.158 (`hugo version` should print `+extended`).
-- The theme is a git submodule, pinned to hugo-book **v0.14.0**. After cloning:
+- **Hugo** ≥ 0.158 (hugo-book v0.16.0's minimum). The standard build is enough;
+  the extended one is no longer needed.
+- **Go**, which Hugo uses to fetch its modules.
 
-  ```sh
-  git submodule update --init --recursive
-  ```
+The theme and the shared look are Hugo modules, not files in this repository:
+`hugo.toml` imports `github.com/dougcalobrisi/doug-sh-docs` and then
+`github.com/alex-shpak/hugo-book`, and `go.mod` / `go.sum` pin their versions. Hugo
+downloads them on the first build.
 
-  Without this, Hugo still exits 0 but renders a layout-less site — every page
-  a bare 404. The pin is a tag rather than upstream `main`, which has since
-  dropped SASS in a breaking restyle. Git stores the submodule as a commit, so
-  the tag name is recorded in a comment in `.gitmodules`; to bump it, check out
-  the new tag in `docs/themes/hugo-book`, commit the pointer, and edit that
-  comment.
+## Pages and links
+
+- A page does not start with its own `# Title`: the theme prints the front-matter
+  `title` as the page's H1 (and as its menu entry).
+- Link to another page by its relative path, `[FAQ](faq.md#spins-then-stops)`,
+  not with `relref`. The links then also open the right file on GitHub (custom
+  `{#id}` anchors only work on the site), and a link to a page that does not exist
+  fails the build (`BookPortableLinks = 'error'` in `hugo.toml`). Hugo does not check
+  the `#anchor` part.
+
+## Moving to a new theme version
+
+```sh
+cd docs
+hugo mod get github.com/dougcalobrisi/doug-sh-docs@vX.Y.Z
+hugo mod get github.com/alex-shpak/hugo-book@vX.Y.Z
+```
+
+Commit `go.mod` and `go.sum`, build, and read both projects' release notes first:
+doug-sh-docs overrides some of hugo-book's files, so a new hugo-book version may
+need a matching doug-sh-docs release.
 
 ## Preview locally
 
@@ -41,7 +60,7 @@ hugo server        # live-reload at http://localhost:1313/
 
 ```sh
 cd docs
-hugo --minify      # static site into docs/public/ (gitignored)
+hugo --minify --printPathWarnings --panicOnWarning   # into docs/public/ (gitignored)
 ```
 
 ## CI and deployment
@@ -51,13 +70,13 @@ from the Rust CI suite. It **deploys on every push to `main` that touches
 `docs/**` or the workflow file** (Rust-only commits skip it), and can also be
 run by hand via `workflow_dispatch` with a `deploy` checkbox (default on):
 
-- **unchecked** — build only. Checks out with `submodules: recursive`, installs
-  pinned Hugo extended (checksum-verified), and runs
-  `hugo --minify --panicOnWarning`, so a missing layout or a broken `ref` fails
-  the build instead of shipping quietly.
-- **checked** — the same build with `--baseURL` from `actions/configure-pages`,
-  then deploys `docs/public/` to GitHub Pages via `actions/deploy-pages`.
+- **unchecked** — build only. Sets up Go, installs pinned Hugo (checksum-verified),
+  and runs `hugo --minify --printPathWarnings --panicOnWarning`, so a missing
+  layout or a broken link fails the build instead of shipping quietly.
+- **checked** — the same build, then deploys `docs/public/` to GitHub Pages via
+  `actions/deploy-pages`.
 
-Pages is enabled with *Source: GitHub Actions*; the site is at
-<https://dougcalobrisi.github.io/m0601-rs/>. The rustdoc API reference (`cargo doc --no-deps -p m0601`) is still
-planned for `/api/` and is not published by this workflow.
+`baseURL` comes from `hugo.toml` and is not overridden at build time: GitHub Pages
+hosts the site, and <https://doug.sh/docs/m0601-rs/> proxies it. The rustdoc API
+reference (`cargo doc --no-deps -p m0601`) is still planned for `/api/` and is not
+published by this workflow.

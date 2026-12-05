@@ -3,8 +3,6 @@ title: Testing without hardware
 weight: 8
 ---
 
-# Testing without hardware
-
 `M0601` and `Bus` are generic over a `Transport`, and one of the transports is a
 mock. That means the same code you ship on hardware runs unchanged against a
 scripted in-memory bus — no `cfg` flags, no seams to maintain. It's how the crate's
@@ -44,7 +42,7 @@ failures you need to test but can't easily reproduce on demand:
   ahead of the real reply; the driver strips it, and this lets you prove that.
 - **A truncated echo** (`echo_truncate`) — the nasty one: a partial echo the driver's
   all-or-nothing stripping must *reject* rather than mistake for telemetry (see
-  [Telemetry and echo]({{< relref "../concepts/telemetry-and-echo" >}}) for why this
+  [Telemetry and echo](../concepts/telemetry-and-echo.md) for why this
   is dangerous).
 - **I/O failure** (`fail_io`) — frames are still recorded before the failure, so you
   can assert what a best-effort path like `safe_stop` attempted even when the writes

@@ -3,8 +3,6 @@ title: info
 weight: 2
 ---
 
-# `info` — config plus a live snapshot
-
 ```sh
 m0601 info
 m0601 --id 0x02 info
@@ -53,7 +51,7 @@ knowing about it:
 - **Error** reads `0x00  OK` when clean, or `0x{bits}  FAULT (names)` with the fault
   bits spelled out when something has tripped.
 - **Raw frame** is the exact 10 bytes that came back, in case you want to check the
-  decode by hand against the [protocol reference]({{< relref "../protocol" >}}).
+  decode by hand against the [protocol reference](../protocol.md).
 
 ## When the motor doesn't answer
 
@@ -68,6 +66,6 @@ usually a wrong `--id`, or the RX half of the wiring. If `scan` found the motor 
 
 ## See also
 
-- [Telemetry and echo]({{< relref "../concepts/telemetry-and-echo" >}}) — how that
+- [Telemetry and echo](../concepts/telemetry-and-echo.md) — how that
   raw frame becomes the decoded fields.
-- [`monitor`]({{< relref "monitor" >}}) — the same reading, continuously.
+- [`monitor`](monitor.md) — the same reading, continuously.

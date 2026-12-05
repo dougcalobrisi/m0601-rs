@@ -4,8 +4,6 @@ weight: 50
 bookCollapseSection: true
 ---
 
-# Library guide
-
 The `m0601` crate is the driver the CLI is built on. Everything the command-line
 tool does, you can do from Rust — and the crate is written for exactly that, with a
 mock transport so you can test motor logic without hardware and a `#![deny(unsafe_code)]`
@@ -34,18 +32,16 @@ Two types carry most of the work:
 
 - **`M0601<T>`** is a handle to one motor: `open`, `query`, `drive_velocity`,
   `drive_current`, `drive_position`, `set_mode`, `transact`, `safe_stop`. Each
-  `drive_*` call sends exactly one frame — the [50 Hz cadence]({{< relref
-  "drive-loops" >}}) is yours to provide.
+  `drive_*` call sends exactly one frame — the [50 Hz cadence](drive-loops.md) is yours to provide.
 - **`Bus<T>`** owns the shared serial port and hands out cheap, cloneable per-motor
-  handles via `bus.motor(id)`. It enforces [frame spacing]({{< relref "multi-motor"
-  >}}), runs group operations like `safe_stop_all`, and is what you reach for with
+  handles via `bus.motor(id)`. It enforces [frame spacing](multi-motor.md), runs group operations like `safe_stop_all`, and is what you reach for with
   more than one motor.
 
 Supporting cast: `Feedback` and `Telemetry` for parsed replies, `Mode` and `Faults`
-for control state, `PositionAccumulator` for [odometry]({{< relref "odometry" >}}),
-`SlewLimiter` for [setpoint shaping]({{< relref "../concepts/setpoint-shaping" >}}),
+for control state, `PositionAccumulator` for [odometry](odometry.md),
+`SlewLimiter` for [setpoint shaping](../concepts/setpoint-shaping.md),
 and the `Transport` trait — `SerialTransport` on hardware, `MockTransport` in
-[tests]({{< relref "testing" >}}).
+[tests](testing.md).
 
 `Bus` also carries the whole-bus operations the CLI is built from, so you rarely need
 to hand-build a frame: `bus.scan(range, progress)` returns a `ScanReport { ids,
@@ -80,35 +76,35 @@ They run in reading order, in four groups.
 
 **One motor** — everything you need for a single wheel:
 
-- **[Quickstart]({{< relref "quickstart" >}})** — read a motor without moving it.
-- **[Drive loops]({{< relref "drive-loops" >}})** — the 50 Hz cadence and
+- **[Quickstart](quickstart.md)** — read a motor without moving it.
+- **[Drive loops](drive-loops.md)** — the 50 Hz cadence and
   `safe_stop`.
-- **[Modes]({{< relref "modes" >}})** — velocity, current, position.
+- **[Modes](modes.md)** — velocity, current, position.
 
 **Reading the motor back:**
 
-- **[Telemetry]({{< relref "telemetry" >}})** — the two reply layouts and the
+- **[Telemetry](telemetry.md)** — the two reply layouts and the
   accumulator that reconciles them.
-- **[Odometry]({{< relref "odometry" >}})** — `PositionAccumulator` and the aliasing
+- **[Odometry](odometry.md)** — `PositionAccumulator` and the aliasing
   bound on unwrapping a single-turn angle.
 
 **More than one motor:**
 
-- **[Multi-motor bus]({{< relref "multi-motor" >}})** — sharing a bus, mirroring,
+- **[Multi-motor bus](multi-motor.md)** — sharing a bus, mirroring,
   spacing, group stops.
-- **[Budgeting the wire]({{< relref "budgeting" >}})** — `bus_period`, `frame_time`,
+- **[Budgeting the wire](budgeting.md)** — `bus_period`, `frame_time`,
   `drive_floor`: will N wheels fit in your cycle?
 
 **And once it's yours to maintain:**
 
-- **[Testing without hardware]({{< relref "testing" >}})** — `MockTransport`, and the
+- **[Testing without hardware](testing.md)** — `MockTransport`, and the
   hardware-in-the-loop tests when you do have a motor.
 
 For working code rather than snippets, see
-[Sample code]({{< relref "../samples" >}}) — `four_wheel_minimal.rs` is this
+[Sample code](../samples/_index.md) — `four_wheel_minimal.rs` is this
 whole guide in about fifty lines.
 
 > [!NOTE]
 > The snippets across these pages mirror
-> [`m0601/examples/usage_doc_check.rs`]({{< relref "../samples/examples" >}}), which
+> [`m0601/examples/usage_doc_check.rs`](../samples/examples.md), which
 > the CI compiles — so what's shown here is known to build against the real API.

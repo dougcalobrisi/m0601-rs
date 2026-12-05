@@ -3,8 +3,6 @@ title: Latency
 weight: 5
 ---
 
-# Adapter latency
-
 Here's a failure that looks like a protocol problem but is really a USB one. You send
 a query, wait a reasonable 6 ms for the reply, read the port — and get nothing. Do it
 again, same result. The motor is fine, your framing is fine, and the reply *did*

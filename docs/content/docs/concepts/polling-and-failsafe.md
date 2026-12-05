@@ -3,8 +3,6 @@ title: Polling and the fail-safe
 weight: 1
 ---
 
-# Polling and the fail-safe
-
 A drive command to an M0601 does not latch. Send "100 RPM" once and the wheel gives
 you a brief twitch and then coasts. To make it *hold* 100 RPM you have to keep saying
 so — resend the drive frame at least every 20 ms, which is the 50 Hz floor for
@@ -24,7 +22,7 @@ Everything else about driving the motor follows from this one property:
 
 - **The library's `drive_*` methods send exactly one frame.** They don't spawn a
   thread or hide a timer — the cadence is yours, explicitly, so you can see it and
-  control it. See [Drive loops]({{< relref "../library/drive-loops" >}}).
+  control it. See [Drive loops](../library/drive-loops.md).
 - **The CLI runs the loop for you.** `control` and `drive` are the 50 Hz loop wrapped
   in a UI and a stop guard. That's most of what they are.
 - **Substituting a query for a drive frame drops motion.** If a loop replaces one

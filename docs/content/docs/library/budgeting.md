@@ -3,8 +3,6 @@ title: Budgeting the wire
 weight: 7
 ---
 
-# Budgeting the wire
-
 Every multi-motor loop eventually asks the same question: *will N wheels plus their
 polls fit in my cycle?* The crate answers it with arithmetic rather than advice, so
 you size a loop instead of guessing at one and discovering the answer as a wheel that
@@ -44,7 +42,7 @@ smaller measured gap.
 
 - **A drive frame** costs one `frame_time()` plus `min_gap`. It's fire-and-forget —
   you don't wait for the reply, but the gap after it is what keeps that reply clear of
-  the next frame ([The bus]({{< relref "../concepts/the-bus" >}})).
+  the next frame ([The bus](../concepts/the-bus.md)).
 - **A poll** costs *two* frame times plus `reply_wait` plus `min_gap`. The transport
   sleeps out its own wire time **and** the reply window, then the trailing idle gap
   re-budgets a full frame plus gap from the poll's return — so the frame's wire time
@@ -54,7 +52,7 @@ Worked, at the crate's defaults: four wheels driving with no polls is
 4 × (0.868 ms + 2.5 ms) ≈ **13.5 ms** of a 20 ms cycle gone before a byte of
 telemetry is read. That's the number quoted throughout the multi-motor pages, and
 it's why the advice is what it is: short reply waits, telemetry read **round-robin**
-(one motor per cycle, not all four), and never a [`scan`]({{< relref "../cli/scan" >}})
+(one motor per cycle, not all four), and never a [`scan`](../cli/scan.md)
 running against a live drive loop.
 
 ## Usage
@@ -72,7 +70,7 @@ assert!(need < cycle && cycle <= drive_floor(),
 
 In an application, check the same thing but return the error instead of panicking —
 a robot that aborts mid-process is worse than one that refuses to start.
-[`m0601-quad`]({{< relref "../samples/quad" >}}) does it that way: its config
+[`m0601-quad`](../samples/quad.md) does it that way: its config
 validation calls `bus_period(4, 1, gap, wait)` and refuses to load the file at all
 when the traffic does not fit the cycle, downgrading to a warning when the slack is
 under 10%. The warning prints on *every* subcommand, not just `check`, and it quotes
@@ -82,7 +80,7 @@ slack. That figure is how its `cycle_ms = 18.0` and its decision to poll only ev
 
 ## See also
 
-- [Concepts → The bus]({{< relref "../concepts/the-bus" >}}) — why the gap exists.
-- [Multi-motor bus]({{< relref "multi-motor" >}}) — the API these numbers govern.
-- [Concepts → Latency]({{< relref "../concepts/latency" >}}) — why `reply_wait` is
+- [Concepts → The bus](../concepts/the-bus.md) — why the gap exists.
+- [Multi-motor bus](multi-motor.md) — the API these numbers govern.
+- [Concepts → Latency](../concepts/latency.md) — why `reply_wait` is
   short and why the adapter's own timer can wreck all of this.

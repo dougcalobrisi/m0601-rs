@@ -34,9 +34,12 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # Keep in step with the `Hugo extended` floor in docs/README.md.
+  # Keep in step with the Hugo floor in docs/README.md (0.158.0, hugo-book
+  # v0.16.0's minimum). HUGO_SHA256 is the checksum of
+  # hugo_<HUGO_VERSION>_linux-amd64.tar.gz from hugo_<HUGO_VERSION>_checksums.txt
+  # on the Hugo release page; change it together with HUGO_VERSION.
   HUGO_VERSION: 0.160.0
-  HUGO_SHA256: 9f24f829c773d2ddc894cc0dbc70c380a769583f23f6d112841ee8e7fd6f837f
+  HUGO_SHA256: 2c49f8f153b159ac81ee76ddeb126e913fadf8d5376a9ddc479e8772766dbde3
 
 jobs:
   build:
@@ -46,21 +49,24 @@ jobs:
       # Actions are pinned to commit SHAs, not moving tags: a tag can be
       # repointed at new code without the workflow changing. The trailing
       # comment records what each SHA was when it was pinned.
-      #
-      # submodules: recursive — the hugo-book theme lives in
-      # docs/themes/hugo-book as a submodule, and without it Hugo builds a
-      # layout-less site that still exits 0. See the --panicOnWarning below.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          submodules: recursive
 
-      # Hugo is fetched from the release tarball rather than apt (too old, not
-      # extended) or a third-party action, and the checksum is verified: same
-      # reasoning as pinning the actions above to SHAs.
-      - name: Install Hugo ${{ env.HUGO_VERSION }} extended
+      # The theme (hugo-book) and the shared doug.sh look (doug-sh-docs) are
+      # Hugo modules, pinned in docs/go.mod and docs/go.sum. Hugo needs Go to
+      # fetch them.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: docs/go.mod
+          cache-dependency-path: docs/go.sum
+
+      # Hugo is fetched from the release tarball rather than apt (too old) or a
+      # third-party action, and the checksum is verified: same reasoning as
+      # pinning the actions above to SHAs. The standard build is enough:
+      # hugo-book v0.16.0 no longer uses SASS, so the extended one is not needed.
+      - name: Install Hugo ${{ env.HUGO_VERSION }}
         run: |
           set -euo pipefail
-          tarball="hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          tarball="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
           curl -fsSL -o "$tarball" \
             "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/${tarball}"
           echo "${HUGO_SHA256}  ${tarball}" | sha256sum --check --strict
@@ -69,15 +75,17 @@ jobs:
           hugo version
 
       # --panicOnWarning turns Hugo's soft failures — a missing layout, an
-      # unresolved ref — into a red build. A missing submodule is exactly the
-      # class of breakage that otherwise ships a blank site.
+      # unresolved ref, two files publishing to one path (--printPathWarnings)
+      # — into a red build, rather than a site that ships quietly broken. A
+      # link to a page that does not exist is an error on its own
+      # (BookPortableLinks in docs/hugo.toml).
       # baseURL deliberately comes from docs/hugo.toml and is not overridden
       # here. The site is served at doug.sh/docs/m0601-rs/, which is a fixed
       # canonical URL rather than whatever Pages URL this repo happens to have,
       # so a build-time override would point every link at the wrong host.
       - name: Build site
         working-directory: docs
-        run: hugo --minify --panicOnWarning
+        run: hugo --minify --printPathWarnings --panicOnWarning
 
       - name: Upload artifact
         if: github.event_name == 'push' || inputs.deploy

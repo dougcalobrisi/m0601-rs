@@ -3,11 +3,9 @@ title: m0601-quad
 weight: 2
 ---
 
-# `m0601-quad` — the four-wheel reference app
-
 `m0601-quad` drives four M0601 wheels as one skid-steer rover, and it is this repo's
 **reference implementation for multi-motor use of the library**. Where
-[`four_wheel_minimal`]({{< relref "examples" >}}) shows you the API, `m0601-quad`
+[`four_wheel_minimal`](examples.md) shows you the API, `m0601-quad`
 shows what an application built on that API has to add: a durable wheel map, a
 dedicated scheduler thread, a safety state machine, a dashboard, and logging.
 
@@ -68,7 +66,7 @@ hardware at all.
 > [!CAUTION]
 > Everything past `monitor` moves a vehicle with four gearless hub motors. Get the
 > wheels off the ground before `jog`, `calibrate`, or `drive`. →
-> [Safety]({{< relref "../safety" >}})
+> [Safety](../safety.md)
 
 ## `wheels.toml` — the wheel map
 
@@ -108,7 +106,7 @@ Three of those values carry the lessons this repo learned the hard way:
 
 - **`accel = 5`, never `0` or `1`.** Larger is gentler, and both `0` and `1` are the
   motor's *fastest* ramp — `0` selects the motor default, which
-  [measures identical to `1`]({{< relref "../protocol" >}}#known-contradictions-between-sources).
+  [measures identical to `1`](../protocol.md#known-contradictions-between-sources).
   Four wheels launching off one supply at that ramp can trip the 3 A bus-overcurrent
   protection, so `check` warns on either value. Don't overshoot the other way: 120 RPM
   takes ~2 s at `5` and over 3 s at `20`, so past ~10 the rover crawls.
@@ -121,12 +119,12 @@ Three of those values carry the lessons this repo learned the hard way:
   ```
 
   That number is `bus_period(4, 1, 2 ms, 2 ms)` — see
-  [Budgeting the wire]({{< relref "../library/budgeting" >}}). The 20 ms floor caps
+  [Budgeting the wire](../library/budgeting.md). The 20 ms floor caps
   the total budget, so more cycle slack costs coast margin and vice versa; only a
   *measured* smaller `min_gap` buys both.
 - **The current trip is blind to a velocity-0 stop.** That phase reports ~0.03 A
   while the wheel sheds real speed
-  ([measured]({{< relref "../concepts/stopping-safely" >}})), so a low reading during
+  ([measured](../concepts/stopping-safely.md)), so a low reading during
   a stop is not evidence of an idle wheel. The brake phase, by contrast, hits −2.28 A
   for ~16 ms unloaded — uncomfortably close to this 2.5 A threshold, and a *floor*
   rather than a peak, since telemetry cannot sample faster than ~8 ms. That is why
@@ -158,7 +156,7 @@ Read these in the source when you build your own multi-motor loop:
 - **`BusTiming` filled from config.** `Config::bus_timing()` feeds `limits.accel`
   into `stop_accel`, so both are configured in one place — though the stop half is
   very likely a no-op, since the accel byte
-  [measures inert on deceleration]({{< relref "../concepts/stopping-safely" >}}). It
+  [measures inert on deceleration](../concepts/stopping-safely.md). It
   is wired up so a rig that does respond is configured correctly.
 - **Latched faults with manual re-arm** (`safety.rs`), plus staleness tiers: one
   missed poll is expected, `stale_ms` warns, `dead_ms` stops the vehicle — because
@@ -171,7 +169,7 @@ Read these in the source when you build your own multi-motor loop:
 
 ## See also
 
-- [Library → Multi-motor bus]({{< relref "../library/multi-motor" >}}) — the same
+- [Library → Multi-motor bus](../library/multi-motor.md) — the same
   ground from the API side.
-- [Concepts → Where the driver ends]({{< relref "../concepts/driver-boundary" >}}) —
+- [Concepts → Where the driver ends](../concepts/driver-boundary.md) —
   why kinematics, PID, and config parsing live in `m0601-quad` and not in the driver.
