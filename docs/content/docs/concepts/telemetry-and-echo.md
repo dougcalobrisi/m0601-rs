@@ -1,9 +1,9 @@
 ---
 title: Telemetry and echo
 weight: 3
+movedAnchors:
+  telemetry-and-echoes: "docs/concepts/telemetry-and-echo/"
 ---
-
-# Telemetry and echoes
 
 Two things make decoding a reply less obvious than reading ten bytes off the wire:
 the motor answers in two different layouts, and many USB adapters prepend a copy of
@@ -73,5 +73,5 @@ speed. So the driver drops any reply whose address byte isn't the motor it was t
 to, surfacing it as `Ok(None)`. This guard matters more on a multi-motor bus than the
 CRC does, which is why telemetry is always rejected on its address but, by default,
 never on its checksum. Callers who'd rather drop a suspect frame can opt into
-[strict CRC]({{< relref "../library/quickstart" >}}), which turns a bad checksum into
+[strict CRC](../library/quickstart.md), which turns a bad checksum into
 `Ok(None)` too.

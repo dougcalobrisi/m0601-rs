@@ -1,9 +1,9 @@
 ---
 title: scan
 weight: 1
+movedAnchors:
+  scan--find-motors-on-the-bus: "docs/cli/scan/"
 ---
-
-# `scan` — find motors on the bus
 
 ```sh
 m0601 scan            # broadcast, then poll 0x01..0x0F  (~3 s)
@@ -47,7 +47,7 @@ right before a `set-id`, run `--full`.
 | `--full` | off | Poll every address `0x01..0xFE` (~40 s) instead of `0x01..0x0F`. |
 
 `scan` **ignores `--id`** — probing every address is the entire job, so there's
-nothing for a single address to select. ([`set-id`]({{< relref "set-id" >}}) ignores it
+nothing for a single address to select. ([`set-id`](set-id.md) ignores it
 too: it finds the motor's current address by scanning, precisely because you usually
 don't know it.) `--port` and
 `--timeout` still apply, and `--timeout` is what sets the per-probe wait (and so the
@@ -88,7 +88,7 @@ followed by whether it polled all 254 or only the quick range — so you know wh
 
 ## See also
 
-- [Concepts → Telemetry and echo]({{< relref "../concepts/telemetry-and-echo" >}})
+- [Concepts → Telemetry and echo](../concepts/telemetry-and-echo.md)
   for why colliding replies look garbled rather than silent.
-- [`set-id`]({{< relref "set-id" >}}), which runs its own exhaustive scan before it
+- [`set-id`](set-id.md), which runs its own exhaustive scan before it
   writes.

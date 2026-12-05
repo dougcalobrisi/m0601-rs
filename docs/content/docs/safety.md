@@ -1,9 +1,9 @@
 ---
 title: Safety
 weight: 30
+movedAnchors:
+  safety: "docs/safety/"
 ---
-
-# Safety
 
 A direct-drive hub motor is not a hobby servo. There is **no gearbox** between the
 winding and the tyre, 2 N·m of stall torque, and the CLI's presets reach 250 RPM. It
@@ -48,7 +48,7 @@ different distances, and a coasting rover rolls.
 > while it is alive to run it.
 
 The coast case is not a defect. It is the protocol's
-[fail-safe]({{< relref "concepts/polling-and-failsafe" >}}): the motor moves only
+[fail-safe](concepts/polling-and-failsafe.md): the motor moves only
 while drive frames keep arriving, so a dead host always resolves to a stopping wheel
 rather than a running one. `safe_stop` is the *upgrade* from that coast to an active
 braked stop, for the exits where code still runs.
@@ -59,7 +59,7 @@ braked stop, for the exits where code still runs.
 identical zero-valued frame commands a move to 0° in position mode — up to half a
 turn — and zero torque, a coast, in current mode. This is why `safe_stop` forces
 velocity mode *before* it sends anything.
-→ [Stopping safely]({{< relref "concepts/stopping-safely" >}})
+→ [Stopping safely](concepts/stopping-safely.md)
 
 **2. `control` latches.** Releasing a key does not stop the wheel. `F`, `B`, and
 `1`–`5` set a *sustained* setpoint that holds until you press `S`, `K`, or `Q`, or a
@@ -69,7 +69,7 @@ signal arrives. Do not walk away from a spinning wheel expecting it to stop itse
 velocity step at that ramp on a loaded wheel can spike current past the 3 A
 bus-overcurrent protection and drop the wheel until it auto-resets ~5 s later.
 Larger values are gentler. The trap is `0`: it selects the motor's own default, which
-[measures identical to `1`]({{< relref "protocol" >}}#known-contradictions-between-sources),
+[measures identical to `1`](protocol.md#known-contradictions-between-sources),
 so it is the harshest setting rather than a safe neutral. On a vehicle, where several
 wheels launch off one supply, never use `0` or `1`.
 
@@ -80,12 +80,12 @@ wheel while the screen says BRAKING.
 
 ## `raw` and `set-id`
 
-- **[`raw`]({{< relref "cli/raw" >}})** refuses the two command bytes that can move
+- **[`raw`](cli/raw.md)** refuses the two command bytes that can move
   the wheel (`0x64` drive, `0xA0` mode switch) unless you pass `--yes`, and brakes
   the motor the frame addressed on exit when it sends one (a broadcast frame's brake
   covers only `--id`). It still has no loop and no position-mode pre-flight check,
   so it is for inspection and protocol work, not for motion you care about.
-- **[`set-id`]({{< relref "cli/set-id" >}})** writes persistent state with an
+- **[`set-id`](cli/set-id.md)** writes persistent state with an
   *unaddressed* frame: every motor that hears it takes the new ID. It polls all 254
   addresses first and refuses if it sees more than one motor — a guard that runs
   before any prompt, so `--yes` does not bypass it. Renumber one motor at a time,
@@ -96,17 +96,17 @@ wheel while the screen says BRAKING.
 You can exercise a surprising amount of this with nothing connected:
 
 - `MockTransport` runs driver logic against a scripted in-memory bus
-  ([Testing]({{< relref "library/testing" >}})).
+  ([Testing](library/testing.md)).
 - `m0601-quad drive --dry-run` opens no serial port at all
-  ([m0601-quad]({{< relref "samples/quad" >}})).
+  ([m0601-quad](samples/quad.md)).
 - The hardware-in-the-loop tests are `#[ignore]`d, and the one test that spins a wheel
   needs `M0601_ALLOW_MOTION=1` on top of that — a separate gate on purpose.
 
 ## See also
 
-- [Stopping safely]({{< relref "concepts/stopping-safely" >}}) — why a stop starts by
+- [Stopping safely](concepts/stopping-safely.md) — why a stop starts by
   switching modes, and how a whole vehicle stops without yawing.
-- [Polling and the fail-safe]({{< relref "concepts/polling-and-failsafe" >}}) — why
+- [Polling and the fail-safe](concepts/polling-and-failsafe.md) — why
   the coast exists and why it's the feature.
-- [Troubleshooting]({{< relref "troubleshooting" >}}) — when something is already
+- [Troubleshooting](troubleshooting.md) — when something is already
   wrong.

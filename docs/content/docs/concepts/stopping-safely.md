@@ -1,9 +1,9 @@
 ---
 title: Stopping safely
 weight: 4
+movedAnchors:
+  stopping-safely: "docs/concepts/stopping-safely/"
 ---
-
-# Stopping safely
 
 Stopping a motor sounds like it should be the easy part — send zero. It isn't,
 because on this motor zero doesn't mean what you'd assume, and because a stop often

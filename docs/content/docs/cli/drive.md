@@ -1,9 +1,9 @@
 ---
 title: drive
 weight: 5
+movedAnchors:
+  drive--hold-a-setpoint-scriptably: "docs/cli/drive/"
 ---
-
-# `drive` — hold a setpoint, scriptably
 
 ```sh
 m0601 drive velocity --rpm 100 --secs 3
@@ -11,7 +11,7 @@ m0601 drive current  --amps 1.5 --secs 2
 m0601 drive position --deg 180
 ```
 
-`drive` is the batch counterpart to [`control`]({{< relref "control" >}}): it holds
+`drive` is the batch counterpart to [`control`](control.md): it holds
 a single setpoint in one mode, resending it at 50 Hz until a timer elapses or you
 interrupt, then it brakes. It's what you use in scripts and test rigs, where you
 want one command that does one thing and stops itself cleanly.
@@ -46,7 +46,7 @@ gap between them.
 **`--accel` (velocity only) is a footgun worth respecting.** `1` is the motor's
 *fastest* ramp and the default; larger is gentler. `0` is **not** the middle it looks
 like — it selects the motor's own default, which
-[measures identical to `1`]({{< relref "../protocol" >}}#known-contradictions-between-sources).
+[measures identical to `1`](../protocol.md#known-contradictions-between-sources).
 
 A big velocity step at accel 1 on a loaded wheel can spike current into the 3 A
 protection and trip it. If a run keeps faulting out the instant it starts, soften the
@@ -133,6 +133,6 @@ And as always, `SIGKILL` and power loss coast the wheel — nothing runs to brak
 
 ## See also
 
-- [`control`]({{< relref "control" >}}) — the interactive version.
-- [Library → Drive loops]({{< relref "../library/drive-loops" >}}) — the same 50 Hz
+- [`control`](control.md) — the interactive version.
+- [Library → Drive loops](../library/drive-loops.md) — the same 50 Hz
   loop, in Rust, if you're building this into your own program.

@@ -1,9 +1,9 @@
 ---
 title: monitor
 weight: 3
+movedAnchors:
+  monitor--continuous-telemetry: "docs/cli/monitor/"
 ---
-
-# `monitor` — continuous telemetry
 
 ```sh
 m0601 monitor --hz 5                 # live one-line dashboard, Ctrl+C to stop
@@ -91,11 +91,11 @@ If the signal handler can't be installed, `monitor` says so up front:
     (CSV rows are already flushed per line, so none are lost).
 ```
 
-The consequence is cosmetic here, unlike in [`drive`]({{< relref "drive" >}}): you
+The consequence is cosmetic here, unlike in [`drive`](drive.md): you
 lose the closing `Stopped.` / `Saved N rows` summary, but every row written is
 already on disk.
 
 ## See also
 
-- [`info`]({{< relref "info" >}}) for a one-shot version.
-- [`drive`]({{< relref "drive" >}}), which shows a live readout *while* driving.
+- [`info`](info.md) for a one-shot version.
+- [`drive`](drive.md), which shows a live readout *while* driving.

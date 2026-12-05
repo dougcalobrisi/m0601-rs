@@ -1,9 +1,9 @@
 ---
 title: control
 weight: 4
+movedAnchors:
+  control--drive-from-the-keyboard: "docs/cli/control/"
 ---
-
-# `control` — drive from the keyboard
 
 ```sh
 m0601 control --rpm 100     # full-screen dashboard; F/B drive at ±100
@@ -12,18 +12,18 @@ m0601 control --rpm 100     # full-screen dashboard; F/B drive at ±100
 `control` is the interactive cockpit: a full-screen dashboard that runs the 50 Hz
 drive loop for you and takes live keystrokes. It's what you want when you're bringing
 up a motor by hand and reacting to what you see. Its non-interactive twin is
-[`drive`]({{< relref "drive" >}}).
+[`drive`](drive.md).
 
 > [!CAUTION]
 > This starts a live control session with no confirmation. Presets reach 250 RPM on a
-> gearless wheel. Clear it first. → [Safety]({{< relref "../safety" >}})
+> gearless wheel. Clear it first. → [Safety](../safety.md)
 
 ## Options
 
 | Flag | Default | Meaning |
 |---|---|---|
 | `--rpm` | `100` | the speed the `F` and `B` keys drive at (−330..330) |
-| `--accel` | `3` | velocity ramp: larger is gentler; `1` is the fastest ramp and `0` [is the same ramp]({{< relref "../protocol" >}}#known-contradictions-between-sources), not a neutral one |
+| `--accel` | `3` | velocity ramp: larger is gentler; `1` is the fastest ramp and `0` [is the same ramp](../protocol.md#known-contradictions-between-sources), not a neutral one |
 
 `--accel` defaults to `3` rather than the motor's fastest `1` on purpose. A keystroke
 here commands a *large instantaneous step* — `F` jumps straight to the full preset,
@@ -31,7 +31,7 @@ and `F` → `B` is a complete reversal — and the sharpest ramp can spike curre
 the 3 A bus-overcurrent trip on a loaded wheel.
 
 Do not reach for `--accel 0` expecting something gentle: `0` selects the motor's own
-default, which [measures identical to `1`]({{< relref "../protocol" >}}#known-contradictions-between-sources)
+default, which [measures identical to `1`](../protocol.md#known-contradictions-between-sources)
 and is therefore the *harshest* setting. Pass `--accel 1` (or `0`) only if you want the
 snappy response and know the wheel is unloaded. The default stays small because the
 ramp slows quickly — a step to 120 RPM takes ~2 s at `5` — and a dashboard that took
@@ -39,7 +39,7 @@ seconds to answer a keypress would be its own hazard.
 
 This is the ramp for *active driving* only. The **stop** ramp is separate: `safe_stop`
 sends its own `SAFE_STOP_ACCEL` — measured inert on deceleration — and `control` always
-uses that default ([Stopping safely]({{< relref "../concepts/stopping-safely" >}})).
+uses that default ([Stopping safely](../concepts/stopping-safely.md)).
 
 `control` is the one subcommand that ignores `--timeout` completely — it opens the
 port with a fixed 50 ms timeout and its loop uses a fixed 6 ms reply wait, so nothing
@@ -121,11 +121,11 @@ so the motor coasts. That's the protocol fail-safe doing its job, but it means
 `kill -9` is not an emergency stop.
 
 Under the hood, the port is owned by a dedicated 50 Hz poll thread while the UI
-thread only ever edits shared state — see [Internals]({{< relref "../internals" >}})
+thread only ever edits shared state — see [Internals](../internals.md)
 if you're curious how the guaranteed-stop-on-exit is wired.
 
 ## See also
 
-- [`drive`]({{< relref "drive" >}}) — the same motion, scripted.
-- [Concepts → Stopping safely]({{< relref "../concepts/stopping-safely" >}}) — why
+- [`drive`](drive.md) — the same motion, scripted.
+- [Concepts → Stopping safely](../concepts/stopping-safely.md) — why
   a stop starts by switching modes.

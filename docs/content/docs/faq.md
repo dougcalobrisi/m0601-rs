@@ -1,13 +1,12 @@
 ---
 title: FAQ & gotchas
 weight: 90
+movedAnchors:
+  faq--gotchas: "docs/faq/"
 ---
 
-# FAQ & gotchas
-
 The questions that come up once you're past "does it turn," most of them the kind you
-only ask after something surprising happened. [Troubleshooting]({{< relref
-"troubleshooting" >}}) is the symptom-to-fix table; this is the why-does-it-do-that.
+only ask after something surprising happened. [Troubleshooting](troubleshooting.md) is the symptom-to-fix table; this is the why-does-it-do-that.
 
 ## Wheel spins briefly, then coasts {#spins-then-stops}
 
@@ -16,15 +15,14 @@ holds a setpoint only while frames keep arriving at least every 20 ms, and coast
 otherwise. Either your loop's sleep is too long, or you replaced a drive frame with a
 telemetry query on some cycles (that leaves a hole in the drive cadence). Read
 telemetry from the drive reply instead, and keep the loop at 20 ms.
-See [Polling and the fail-safe]({{< relref "concepts/polling-and-failsafe" >}}).
+See [Polling and the fail-safe](concepts/polling-and-failsafe.md).
 
 ## Zero setpoint moved or failed to brake {#zero-didnt-stop}
 
 Zero only means "stop" in velocity mode. In position mode a zero setpoint means
 "rotate to 0°," which can be most of a turn; in current mode it means zero torque — a
 coast, not a brake. Use `safe_stop` (library) or the mode-aware `S` key (`control`),
-both of which force velocity mode first. See [Stopping safely]({{< relref
-"concepts/stopping-safely" >}}).
+both of which force velocity mode first. See [Stopping safely](concepts/stopping-safely.md).
 
 ## Position mode refused at standstill {#position-refused}
 
@@ -44,7 +42,7 @@ guard runs unconditionally, *before* any prompt, so `--yes` does not bypass it
 (`--yes` only skips the interactive "type yes" confirmation). The one way to still
 get a mass rename is duplicate IDs colliding so the scan detects just a single
 motor. Renumber one motor at a time, physically. See
-[`set-id`]({{< relref "cli/set-id" >}}).
+[`set-id`](cli/set-id.md).
 
 ## Empty `scan` results {#empty-scan}
 
@@ -58,7 +56,7 @@ The empty result you're looking at is therefore the case that escaped: the colli
 read as *silence* rather than garbage, so there was nothing to escalate on.
 
 When you need a definitive answer — before a `set-id`, say — run `scan --full`, which
-probes every address individually. See [`scan`]({{< relref "cli/scan" >}}).
+probes every address individually. See [`scan`](cli/scan.md).
 
 ## `kill -9` and coasting {#kill-9-coasts}
 
@@ -84,8 +82,8 @@ so.
 
 What it still doesn't give you is the rest of `drive`'s rails: it sends **once** and
 does not loop, so motion isn't sustained, and there's no position-mode pre-flight
-check. Use [`drive`]({{< relref "cli/drive" >}}) or
-[`control`]({{< relref "cli/control" >}}) for motion you want handled safely.
+check. Use [`drive`](cli/drive.md) or
+[`control`](cli/control.md) for motion you want handled safely.
 
 ## Faults at drive start {#fault-on-start}
 
@@ -98,14 +96,14 @@ single keystroke there commands a large instantaneous step.)
 Soften it with `drive_velocity_accel` or `drive velocity --accel n` (`--accel` lives on
 the `velocity` subcommand, not on `drive` itself). Larger is gentler — but **`0` is
 not**: it selects the motor's default, which
-[measures identical to `1`]({{< relref "protocol" >}}#known-contradictions-between-sources),
+[measures identical to `1`](protocol.md#known-contradictions-between-sources),
 so it is the harshest setting rather than a safe middle. Keep the number small either
 way: a step to 120 RPM takes ~0.45 s at `1`, ~2 s at `5`, and over 3 s at `20`, so
 `3`–`5` is the useful range and `40` is nearly a standstill.
 
 The other lever, which works no matter what the motor's ramp is doing, is to make the
 *step* smaller: ramp the setpoint host-side with
-[`SlewLimiter`]({{< relref "concepts/setpoint-shaping" >}}) rather than commanding a
+[`SlewLimiter`](concepts/setpoint-shaping.md) rather than commanding a
 jump. The protection auto-resets about five seconds after the *trip*, so a wheel that
 is still loaded simply trips again.
 

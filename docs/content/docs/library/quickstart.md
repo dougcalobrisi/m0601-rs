@@ -1,9 +1,9 @@
 ---
 title: Quickstart
 weight: 1
+movedAnchors:
+  quickstart: "docs/library/quickstart/"
 ---
-
-# Quickstart
 
 The smallest useful program: open the port, ask the motor how it's doing, print it.
 
@@ -26,8 +26,7 @@ fn main() -> m0601::Result<()> {
 
 `query()` sends a `0x74` feedback frame and parses the reply. It's the only reply
 that carries winding temperature, which is why `fb.temp_c` is populated here and
-comes back `None` from a reply to a drive frame ([Telemetry]({{< relref "telemetry"
->}}) has the details).
+comes back `None` from a reply to a drive frame ([Telemetry](telemetry.md) has the details).
 
 ## `Ok(None)` versus `Err`
 
@@ -61,11 +60,10 @@ informational — genuine replies normally have it `true` — but the driver han
 reading either way and lets you decide. What it *does* silently drop is a reply
 carrying the wrong motor's ID, which surfaces as `Ok(None)` rather than as one motor
 reporting its neighbour's speed. That guard matters more than the CRC on a shared bus;
-see [Telemetry and echo]({{< relref "../concepts/telemetry-and-echo" >}}).
+see [Telemetry and echo](../concepts/telemetry-and-echo.md).
 
 The reason the default is advisory rather than strict is caution, not observed
-failures: the hardware capture in the [protocol reference]({{< relref "../protocol"
->}}) shows genuine replies *do* carry a valid CRC-8/MAXIM (earlier reports to the
+failures: the hardware capture in the [protocol reference](../protocol.md) shows genuine replies *do* carry a valid CRC-8/MAXIM (earlier reports to the
 contrary traced to echo contamination), but other firmware revisions may differ, and
 dropping a real reading is its own hazard. But where a *corrupt* frame is worse than a *missing*
 one — above all feeding an odometry integrator, which one bad position sample can

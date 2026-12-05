@@ -1,9 +1,9 @@
 ---
 title: set-id
 weight: 6
+movedAnchors:
+  set-id--change-a-motors-address: "docs/cli/set-id/"
 ---
-
-# `set-id` — change a motor's address
 
 ```sh
 m0601 set-id --new 0x02        # prompts for confirmation
@@ -42,7 +42,7 @@ Its guard is an **exhaustive scan of all 254 addresses** before it writes:
   [############------------------] 0x66
 ```
 
-That last line is the same live progress bar [`scan`]({{< relref "scan" >}}) draws — it
+That last line is the same live progress bar [`scan`](scan.md) draws — it
 redraws in place as the poll walks the address space, and is erased once the scan
 finishes, so what you're left looking at is the `[ok] Current ID:` line below it.
 
@@ -85,6 +85,6 @@ there can't be told apart from the query on an adapter that echoes.
 
 ## See also
 
-- [`scan --full`]({{< relref "scan" >}}) — the same exhaustive poll, on demand.
-- [Concepts → The bus]({{< relref "../concepts/the-bus" >}}) — addressing and why
+- [`scan --full`](scan.md) — the same exhaustive poll, on demand.
+- [Concepts → The bus](../concepts/the-bus.md) — addressing and why
   collisions look the way they do.

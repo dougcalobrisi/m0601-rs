@@ -1,9 +1,9 @@
 ---
 title: Protocol reference
 weight: 80
+movedAnchors:
+  m0601-protocol--hardware-reference: "docs/protocol/"
 ---
-
-# M0601 protocol & hardware reference
 
 Everything this repo knows about the DFRobot **M0601** direct-drive hub motor,
 compiled from the official documentation and three independent implementations,
@@ -12,9 +12,8 @@ disagree, the disagreement is recorded (see [Known
 contradictions](#known-contradictions-between-sources)) rather than silently resolved.
 
 This is the byte-level reference. For what these frames *mean* and why the driver
-handles them the way it does, see [Concepts]({{< relref "concepts" >}}) — especially
-[The bus]({{< relref "concepts/the-bus" >}}) and [Telemetry and echo]({{< relref
-"concepts/telemetry-and-echo" >}}).
+handles them the way it does, see [Concepts](concepts/_index.md) — especially
+[The bus](concepts/the-bus.md) and [Telemetry and echo](concepts/telemetry-and-echo.md).
 
 ## Identity
 
@@ -253,7 +252,7 @@ the motor stops responding to drive commands and flags the corresponding bit.
   range, so **commanding 330 rpm does not mean reaching it**.
 - Position mode is single-turn absolute (the 4096-line encoder underlies the 0–360°
   range). Unwrapping it into continuous travel is
-  [`PositionAccumulator`]({{< relref "library/odometry" >}})'s job.
+  [`PositionAccumulator`](library/odometry.md)'s job.
 
 ## Known contradictions between sources
 
@@ -279,7 +278,7 @@ was most likely made against echo-contaminated or mis-framed reply bytes. The
 recommendation is unchanged: **treat the reply CRC as advisory rather than rejecting
 on it** — two of four reference implementations never check it, and firmware
 revisions may differ. The driver follows that default, with a
-[strict opt-in]({{< relref "library/quickstart" >}}) for callers who'd rather drop a
+[strict opt-in](library/quickstart.md) for callers who'd rather drop a
 suspect frame.
 
 **2. Acceleration byte position.** Wiki + manual + the DDT org's own examples +
@@ -352,7 +351,7 @@ wheel stopping from 120 RPM sits at 63 RPM after 100 ms at accel `0` and 64 RPM 
 same two values differ by more than 250x on the way up. Nothing in any source says the
 field is one-directional, and the name "acceleration" turns out to be exact. This is why
 `BusTiming::stop_accel` is documented as inert — see
-[Stopping safely]({{< relref "concepts/stopping-safely" >}}).
+[Stopping safely](concepts/stopping-safely.md).
 
 What each source actually says, for the record. The **upstream DDT manual**
 (`M0601C_111 Motor Driver Instructions`,

@@ -1,20 +1,19 @@
 ---
 title: First spin
 weight: 20
+movedAnchors:
+  first-spin: "docs/tutorial/"
 ---
-
-# First spin
 
 This is the motor-on-the-bench walkthrough: from bare wires to a spinning wheel and
 back to a controlled stop, with what you should see at each step and what to do when
-you don't. It assumes you've built the CLI ([Getting started]({{< relref
-"getting-started" >}})).
+you don't. It assumes you've built the CLI ([Getting started](getting-started.md)).
 
 > [!CAUTION]
 > A direct-drive hub motor has real torque (2 N·m stall) and no gearbox to slow it
 > down. Before anything spins: get the wheel off the ground or clear of fingers,
 > cables, and the edge of the bench. `Ctrl-C` brakes, but only while the process is
-> alive to do it. → [Safety]({{< relref "safety" >}})
+> alive to do it. → [Safety](safety.md)
 
 ## 1. Wire it and power it
 
@@ -84,7 +83,7 @@ takes ~0.45 s at `1`, ~2 s at `5`, and had not arrived after 3 s at `20`. So `3`
 softens a launch, while `40` is close to a standstill and will look like a broken
 motor. And note `--accel 0` is *not* a safe middle: it selects the motor's default,
 which is the same ramp as `1`
-([why]({{< relref "protocol" >}}#known-contradictions-between-sources)).
+([why](protocol.md#known-contradictions-between-sources)).
 
 ## 5. Take the wheel
 
@@ -105,8 +104,8 @@ cheerfully says BRAKING.
 
 ## Where to go next
 
-- The [CLI guide]({{< relref "cli" >}}) documents every command in depth.
+- The [CLI guide](cli/_index.md) documents every command in depth.
 - If you're wiring this into your own robot code, switch to the
-  [library guide]({{< relref "library" >}}).
+  [library guide](library/_index.md).
 - To understand *why* any of the above works the way it does — the 50 Hz floor,
-  the braking dance, the mode display — read [Concepts]({{< relref "concepts" >}}).
+  the braking dance, the mode display — read [Concepts](concepts/_index.md).

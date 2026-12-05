@@ -2,9 +2,9 @@
 title: CLI
 weight: 40
 bookCollapseSection: true
+movedAnchors:
+  cli-reference: "docs/cli/"
 ---
-
-# CLI reference
 
 The `m0601` binary drives one motor (or, for `scan` and `set-id`, surveys the whole
 bus) without writing any code. Install it with `cargo install --path m0601-cli`.
@@ -80,19 +80,19 @@ m0601 drive velocity --rpm 100 2>/dev/null   # live status only, no bus-error no
 ```
 
 There is no `--json`. The one machine-readable format is
-[`monitor --csv`]({{< relref "monitor" >}}), whose column set is a stable contract.
+[`monitor --csv`](monitor.md), whose column set is a stable contract.
 
 ## The commands
 
 | Command | What it's for |
 |---|---|
-| [`scan`]({{< relref "scan" >}}) | find motor addresses on the bus |
-| [`info`]({{< relref "info" >}}) | config block plus one live readout |
-| [`monitor`]({{< relref "monitor" >}}) | continuous telemetry, optional CSV log |
-| [`control`]({{< relref "control" >}}) | full-screen keyboard dashboard |
-| [`drive`]({{< relref "drive" >}}) | hold one setpoint, scriptably |
-| [`set-id`]({{< relref "set-id" >}}) | change a motor's persistent address |
-| [`raw`]({{< relref "raw" >}}) | send an arbitrary frame |
+| [`scan`](scan.md) | find motor addresses on the bus |
+| [`info`](info.md) | config block plus one live readout |
+| [`monitor`](monitor.md) | continuous telemetry, optional CSV log |
+| [`control`](control.md) | full-screen keyboard dashboard |
+| [`drive`](drive.md) | hold one setpoint, scriptably |
+| [`set-id`](set-id.md) | change a motor's persistent address |
+| [`raw`](raw.md) | send an arbitrary frame |
 
 `m0601 --help` and `m0601 <command> --help` print the built-in reference at any
 time.

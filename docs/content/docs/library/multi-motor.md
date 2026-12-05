@@ -1,9 +1,9 @@
 ---
 title: Multi-motor bus
 weight: 6
+movedAnchors:
+  multi-motor-robots: "docs/library/multi-motor/"
 ---
-
-# Multi-motor robots
 
 RS485 is multi-drop: every wheel shares one A/B pair, each answering to a unique
 address. A `Bus` owns that shared port and mints per-motor handles that are cheap to
@@ -70,8 +70,7 @@ The bus enforces a minimum idle gap (2.5 ms by default) between frames to keep t
 reply one frame elicits clear of the next. It's a property of the shared port, so it
 holds across every cloned handle and every thread. `Bus::with_min_gap` tunes it —
 set it from a turnaround you measured, not a guess, and set it once at open time
-since there's one gap per physical bus, not one per handle. [The bus]({{< relref
-"../concepts/the-bus" >}}) covers the reasoning and the multi-motor timing budget.
+since there's one gap per physical bus, not one per handle. [The bus](../concepts/the-bus.md) covers the reasoning and the multi-motor timing budget.
 
 ## Group stops
 
@@ -96,7 +95,7 @@ everything from there.
 Each motor needs *its* drive frame at ≥50 Hz, so N motors put at least N×50 frames a
 second through one bus, plus the replies, plus the gaps. Four wheels at the crate
 defaults is **~13.5 ms** of bus occupancy per 20 ms cycle before you read any
-telemetry. Don't re-derive that by hand; [`bus_period`]({{< relref "budgeting" >}})
+telemetry. Don't re-derive that by hand; [`bus_period`](budgeting.md)
 computes it, and the budgeting page holds the worked derivation.
 That's workable, but it means you should keep reply waits short (6 ms, like the CLI),
 read telemetry round-robin — one motor per cycle, not all four — and never *replace* a
@@ -106,7 +105,7 @@ drive frame with a query, or that motor coasts through the hole. Don't run a ful
 
 ## See also
 
-- [Concepts → The bus]({{< relref "../concepts/the-bus" >}}) — the half-duplex
+- [Concepts → The bus](../concepts/the-bus.md) — the half-duplex
   reasoning behind all of this.
-- [Concepts → Stopping safely]({{< relref "../concepts/stopping-safely" >}}) — the
+- [Concepts → Stopping safely](../concepts/stopping-safely.md) — the
   round-major stop in detail.

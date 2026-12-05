@@ -1,9 +1,9 @@
 ---
 title: m0601
 type: docs
+movedAnchors:
+  m0601: ""
 ---
-
-# m0601
 
 A Rust driver and command-line tool for the DFRobot **M0601** direct-drive hub
 motor, spoken over half-duplex RS485. One crate (`m0601`) you build robots on top
@@ -16,7 +16,7 @@ electrically identical and speak the same protocol, so one driver covers both.
 ## Start here
 
 If the motor is on your bench right now, go straight to the
-[first-spin tutorial]({{< relref "docs/tutorial" >}}) — it takes you from bare
+[first-spin tutorial](docs/tutorial.md) — it takes you from bare
 wires to a spinning wheel and back to a safe stop.
 
 Otherwise pick a track:
@@ -25,31 +25,31 @@ Otherwise pick a track:
 
 `scan` the bus, watch telemetry with `monitor`, hold a setpoint with `drive`, or
 take the wheel yourself in the full-screen `control` dashboard. No code required.
-→ [CLI guide]({{< relref "docs/cli" >}})
+→ [CLI guide](docs/cli/_index.md)
 
 ### Build on the library
 
 `M0601::open`, `query`, `drive_velocity`, done — a single motor is a dozen lines.
 A shared `Bus` fans out to cheap per-motor handles for multi-wheel robots, with
-group stops and left/right mirroring built in. → [Library guide]({{< relref "docs/library" >}})
+group stops and left/right mirroring built in. → [Library guide](docs/library/_index.md)
 
 ### Read working code
 
 `m0601/examples/four_wheel_minimal.rs` is the whole driver on one screen — a bus,
 four mirrored handles, a stop guard, a 50 Hz loop. `m0601-quad` is that same wiring
 grown into a real skid-steer rover, and its `--dry-run` mode runs with no hardware.
-→ [Sample code]({{< relref "docs/samples" >}})
+→ [Sample code](docs/samples/_index.md)
 
 ### Decide whether to build on it
 
-[Where the driver ends]({{< relref "docs/concepts/driver-boundary" >}}) draws the line
+[Where the driver ends](docs/concepts/driver-boundary.md) draws the line
 between what this crate owns — the wire, the shared bus, one motor — and what it
 deliberately leaves to your robot: kinematics, closed-loop control, config, safety
 policy. Read it before you plan around a feature that isn't coming.
 
 ### Understand why it behaves the way it does
 
-The [Concepts]({{< relref "docs/concepts" >}}) section is the interesting part:
+The [Concepts](docs/concepts/_index.md) section is the interesting part:
 the polling fail-safe, why frames need spacing on a half-duplex wire, how one reply
 can decode two ways, and why a stop starts by switching modes.
 
@@ -75,14 +75,13 @@ first, `control`'s `S` key behaving differently per mode) follows from this one 
 **3. Telemetry comes in two layouts.** A reply to a `0x74` query carries winding
 temperature and a coarse 8-bit angle. A reply to a drive frame carries a fine 16-bit
 angle and no temperature. The same bytes decode differently depending on which command
-asked for them — see [Telemetry and echo]({{< relref
-"docs/concepts/telemetry-and-echo" >}}).
+asked for them — see [Telemetry and echo](docs/concepts/telemetry-and-echo.md).
 
 > [!WARNING]
 > **Before you spin anything:** `control` and `drive` start driving the instant they
 > open, with no confirmation prompt. A direct-drive hub motor has no gearbox and the
 > presets reach 250 RPM. Clear the wheel and secure the chassis so it can't drive
-> itself off the bench. → [Safety]({{< relref "docs/safety" >}})
+> itself off the bench. → [Safety](docs/safety.md)
 
 ## What you'll need
 
@@ -92,12 +91,12 @@ asked for them — see [Telemetry and echo]({{< relref
 - **18 V DC** motor power and a USB–RS485 adapter (DFRobot ships the RainbowLink
   TEL0185; any decent FTDI-based dongle works).
 
-[Getting started]({{< relref "docs/getting-started" >}}) covers build, wiring, and
+[Getting started](docs/getting-started.md) covers build, wiring, and
 serial-port permissions. Beyond the tracks above, the site also carries the
-[protocol reference]({{< relref "docs/protocol" >}}) (the wire format byte by byte),
-the [FAQ]({{< relref "docs/faq" >}}) and
-[Troubleshooting]({{< relref "docs/troubleshooting" >}}), and
-[Internals]({{< relref "docs/internals" >}}) for contributors.
+[protocol reference](docs/protocol.md) (the wire format byte by byte),
+the [FAQ](docs/faq.md) and
+[Troubleshooting](docs/troubleshooting.md), and
+[Internals](docs/internals.md) for contributors.
 
 The full type-level API reference comes from rustdoc:
 

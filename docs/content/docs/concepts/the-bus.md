@@ -1,9 +1,9 @@
 ---
 title: The bus
 weight: 2
+movedAnchors:
+  the-bus: "docs/concepts/the-bus/"
 ---
-
-# The bus
 
 RS485 is a two-wire, half-duplex, multi-drop bus. One differential pair (A/B) carries
 traffic in both directions but only one direction at a time, and any number of motors
@@ -29,8 +29,7 @@ The fix is an idle gap. The bus enforces a minimum quiet time between frames —
 `DEFAULT_MIN_GAP`, 2.5 ms — sized to cover one reply frame (~0.9 ms at 115200 baud)
 plus an allowance for the motor's turnaround, so the reply a frame elicits has
 finished before the next frame starts. Comparable protocols mandate exactly this kind
-of idle floor; the M0601 leaves it to the host, so the [`Bus`]({{< relref
-"../library/multi-motor" >}}) supplies it.
+of idle floor; the M0601 leaves it to the host, so the [`Bus`](../library/multi-motor.md) supplies it.
 
 A few properties of that gap worth internalizing:
 
@@ -52,8 +51,7 @@ config with `Bus::with_timing(BusTiming { .. })`.
 
 ## Addressing and collisions
 
-Motors ship at `0x01`, and you assign the rest one at a time with [`set-id`]({{<
-relref "../cli/set-id" >}}). Two protocol addresses are effectively off-limits:
+Motors ship at `0x01`, and you assign the rest one at a time with [`set-id`](../cli/set-id.md). Two protocol addresses are effectively off-limits:
 `0x00` and `0xFF` are reserved, and `0xC8` is the destination of the broadcast ID
 query — a motor sitting at `0xC8` can't be told apart from the query itself on an
 adapter that echoes.
@@ -71,11 +69,10 @@ Because each motor needs its own drive frame at ≥50 Hz, the bus load scales wi
 count: N motors is at least N×50 frames per second, plus their replies, plus the gaps
 between everything. Four wheels at the crate defaults is **~13.5 ms** of the 20 ms
 cycle gone before you read a byte of telemetry (the worked derivation is in
-[Budgeting the wire]({{< relref "../library/budgeting" >}})). It works, but it's why
+[Budgeting the wire](../library/budgeting.md)). It works, but it's why
 the multi-motor advice is
 specific: short reply waits, telemetry read round-robin rather than all at once, and
 never a scan running against a live drive loop on the same wire.
 
 You don't have to do that arithmetic by hand — `bus_period(n_drives, n_polls,
-min_gap, reply_wait)` is it, in code. See [Budgeting the wire]({{< relref
-"../library/budgeting" >}}).
+min_gap, reply_wait)` is it, in code. See [Budgeting the wire](../library/budgeting.md).

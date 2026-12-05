@@ -1,9 +1,9 @@
 ---
 title: Drive loops
 weight: 2
+movedAnchors:
+  drive-loops: "docs/library/drive-loops/"
 ---
-
-# Drive loops
 
 `drive_velocity`, `drive_current`, and `drive_position` each send **one frame** and
 return. That's the whole method. Motion is sustained only if you keep calling them at
@@ -48,7 +48,7 @@ mode. In position mode those same zero bytes mean "rotate to 0°" — a stop com
 that could spin the wheel up to half a turn — and in current mode they mean zero
 torque, a coast. Since `safe_stop` runs from panic and signal paths where the active
 mode isn't knowable, it establishes velocity mode itself rather than assuming.
-[Stopping safely]({{< relref "../concepts/stopping-safely" >}}) covers this in full.
+[Stopping safely](../concepts/stopping-safely.md) covers this in full.
 
 And if your process dies before `safe_stop` can run? The wheel coasts, because frames
 stopped arriving. Worst case, the fail-safe still catches it.
@@ -57,7 +57,7 @@ stopped arriving. Worst case, the fail-safe still catches it.
 
 `drive_velocity` uses acceleration `1` by default — which is the motor's *fastest*
 ramp, not a gentle one, and so is `0`, which selects the motor default and
-[measures the same]({{< relref "../protocol" >}}#known-contradictions-between-sources).
+[measures the same](../protocol.md#known-contradictions-between-sources).
 On a loaded wheel a large velocity step at that ramp can draw a current spike big
 enough to trip the 3 A bus-overcurrent protection, which drops the wheel until it
 auto-resets ~5 s later. If you see that, ramp softer — larger is gentler, but keep it
@@ -79,7 +79,7 @@ motor.drive_velocity(200)?;   // now uses accel 20; drive_velocity_accel still o
 (The vendor docs give this byte a unit that reads like a rate, which contradicted the
 "1 is fastest" direction everyone agrees on. Hardware capture settled it: the byte
 scales the ramp at roughly 3.6 ms per RPM per unit — see [contradiction 6 in the
-protocol notes]({{< relref "../protocol" >}}#known-contradictions-between-sources).)
+protocol notes](../protocol.md#known-contradictions-between-sources).)
 
 ## Setpoint ramping: `SlewLimiter`
 
@@ -92,11 +92,11 @@ elapsed time per `step`, so the scheduler stays yours. The worked example, the
 constructor's error contract, the two safety rules (stop paths must bypass it; a held
 brake must not let it wind up), why it's for RPM/amps but not position, and why this
 is the driver's job at all, all live in one place:
-[Setpoint shaping]({{< relref "../concepts/setpoint-shaping" >}}).
+[Setpoint shaping](../concepts/setpoint-shaping.md).
 
 ## Telemetry inside the loop
 
 You don't have to choose between driving and reading — every drive frame's reply
 carries telemetry. `transact` sends a frame and returns the parsed reply in one
 exchange, which is the right shape for a loop that both commands and monitors. That's
-the subject of the [Telemetry]({{< relref "telemetry" >}}) page.
+the subject of the [Telemetry](telemetry.md) page.

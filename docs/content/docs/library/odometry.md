@@ -1,9 +1,9 @@
 ---
 title: Odometry
 weight: 5
+movedAnchors:
+  odometry: "docs/library/odometry/"
 ---
-
-# Odometry
 
 The motor's position reading is **single-turn absolute**: it tells you where in a
 revolution the wheel is, and it wraps from 359.99° back to 0° every turn. That's
@@ -76,12 +76,12 @@ aliased, rather than integrating a delta you can't trust.
 
 > [!TIP]
 > This is also the strongest argument for the
-> [strict-CRC opt-in]({{< relref "quickstart" >}}): a single corrupt position sample
+> [strict-CRC opt-in](quickstart.md): a single corrupt position sample
 > is permanent in an integrator, where a *dropped* one costs nothing.
 
 ## See also
 
-- [Telemetry]({{< relref "telemetry" >}}) — which reply layout carries the fine
+- [Telemetry](telemetry.md) — which reply layout carries the fine
   16-bit angle, and the `Telemetry` accumulator that retains it.
-- [Budgeting the wire]({{< relref "budgeting" >}}) — what sets your real sample
+- [Budgeting the wire](budgeting.md) — what sets your real sample
   interval.

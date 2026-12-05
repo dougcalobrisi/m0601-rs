@@ -28,7 +28,7 @@ It covers the same ground it always did, and stays in step with the code:
 To read it rendered rather than as raw Markdown:
 
 ```sh
-cd docs && hugo server      # http://localhost:1313/
+cd docs && hugo server      # http://localhost:1313/docs/m0601-rs/
 ```
 
 For what these frames *mean* — rather than what bytes they are — see

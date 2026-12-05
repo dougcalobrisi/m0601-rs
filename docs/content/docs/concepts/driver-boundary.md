@@ -1,9 +1,9 @@
 ---
 title: The driver boundary
 weight: 6
+movedAnchors:
+  the-driver-boundary: "docs/concepts/driver-boundary/"
 ---
-
-# The driver boundary
 
 This crate is a **motor driver**, not a robot framework. Knowing exactly where it
 stops saves you from two opposite mistakes: reaching around it to re-encode things it
@@ -20,8 +20,7 @@ The driver owns three layers, and nothing above them:
 2. **The bus** — one half-duplex RS485 port shared by several individually-addressed
    motors, the inter-frame idle gap that keeps their frames from colliding, and the
    round-major group operations that switch or stop every wheel in step. See
-   [The bus]({{< relref "the-bus" >}}) and [Stopping safely]({{< relref
-   "stopping-safely" >}}).
+   [The bus](the-bus.md) and [Stopping safely](stopping-safely.md).
 3. **One motor** — the [`M0601`](https://docs.rs/m0601/latest/m0601/struct.M0601.html)
    handle: send one drive/query/mode frame, decode one reply, flip left/right signs
    for a mirror-image wheel.
@@ -45,11 +44,11 @@ writing your own:
   `Bus::with_min_gap`, don't reimplement it.
 - **Group stop / group mode.** `safe_stop_all` and `set_mode_all` go round-major, so
   a whole vehicle stops in the same ~300 ms as one motor and doesn't yaw on the way
-  down. [Stopping safely]({{< relref "stopping-safely" >}}) explains why.
+  down. [Stopping safely](stopping-safely.md) explains why.
 - **Wire-occupancy budgeting.** `bus_period`, `frame_time`, and `drive_floor` are the
   arithmetic for "will N wheels plus their polls fit in my cycle?" — provided as
   functions so you size the loop, not guess it. See
-  [Budgeting the wire]({{< relref "../library/budgeting" >}}).
+  [Budgeting the wire](../library/budgeting.md).
 - **Reply-layout decoding, mirroring, and multi-turn position.** The driver decodes
   each reply by the command that elicited it, flips speed/current signs for a mirrored
   wheel, and unwraps single-turn angle into a continuous one. If you find yourself
@@ -60,11 +59,11 @@ writing your own:
   `PositionAccumulator::max_unaliased_rpm(gap)` turns your poll interval into the exact
   speed ceiling, so you compare against it (or re-baseline on a long gap) instead of
   re-deriving the `30 / gap` relationship yourself. See
-  [Odometry]({{< relref "../library/odometry" >}}).
+  [Odometry](../library/odometry.md).
 - **Setpoint slew limiting.** `SlewLimiter` bounds how fast a setpoint may change, so a
   keystroke or a joystick snap becomes a ramp instead of a step that spikes current into
   the 3 A trip. The two safety rules that make it help rather than hurt are in
-  [Setpoint shaping]({{< relref "setpoint-shaping" >}}).
+  [Setpoint shaping](setpoint-shaping.md).
 - **The set of defined fault bits.** `Faults::KNOWN_MASK` and `Faults::unknown_bits()`
   are the single source of truth for which fault bits this driver understands. Classify
   against them rather than hardcoding a mask like `0x1F`, so a fault bit added to a
@@ -86,7 +85,7 @@ would be wrong for some robot:
 - **The drive loop and its threading model.** The driver sends *one* frame per call;
   sustaining motion at ≥50 Hz — and how you thread and pace that loop — is the
   application's, so the driver drags in no runtime or scheduler. See [Polling and the
-  fail-safe]({{< relref "polling-and-failsafe" >}}).
+  fail-safe](polling-and-failsafe.md).
 - **Config parsing.** Which motor ID sits at which corner, and where your limits come
   from, is your schema. The driver takes plain values (and gives you `BusTiming` to
   fill in), but reads no files.
@@ -117,7 +116,7 @@ outermost is yours:
    - the drive frame's `accel` byte, per call via `drive_velocity_accel` or as a default
      via `Bus::with_default_accel` — the motor's own ramp toward the setpoint;
    - `BusTiming::stop_accel` — nominally the same ramp on the way down, though it
-     [measures inert]({{< relref "stopping-safely" >}}): the byte shapes acceleration
+     [measures inert](stopping-safely.md): the byte shapes acceleration
      only, and a stop decelerates the same at `0` as at `255`;
    - [`SlewLimiter`](https://docs.rs/m0601/latest/m0601/struct.SlewLimiter.html) — a
      bound on how fast *you* move the setpoint, for the step changes a keystroke, a
@@ -138,7 +137,7 @@ forking:
 
 - **`Transport`** — the trait under `Bus`/`M0601`. Swap in a mock, a simulator, or your
   own scheduler; `MockTransport` drives every test in this crate with no hardware.
-  [`m0601-quad`]({{< relref "../samples/quad" >}}) is a worked example of everything on
+  [`m0601-quad`](../samples/quad.md) is a worked example of everything on
   the "yours" list above — kinematics, config, safety policy — built on top of this
   boundary.
 - **`BusTiming`** — one struct for every pacing/stop tunable, filled from your own
@@ -153,8 +152,8 @@ out of your way.
 
 ## See also
 
-- [The bus]({{< relref "the-bus" >}}) — the half-duplex reasoning behind the shared
+- [The bus](the-bus.md) — the half-duplex reasoning behind the shared
   port.
-- [Stopping safely]({{< relref "stopping-safely" >}}) — the round-major group stop.
-- The library's [Multi-motor bus]({{< relref "../library/multi-motor" >}}) page — the
+- [Stopping safely](stopping-safely.md) — the round-major group stop.
+- The library's [Multi-motor bus](../library/multi-motor.md) page — the
   same boundary from the API side.

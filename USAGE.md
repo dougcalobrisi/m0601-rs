@@ -16,10 +16,10 @@ contract, build the API docs: `cargo doc --open -p m0601`.
 
 ## Reading it rendered
 
-The pages above are Hugo content, so Markdown viewers show their cross-reference
-shortcodes literally. To read the site properly:
+The pages above are Hugo content; their cross-references are plain relative links, so
+they open the right file on GitHub too (custom `{#id}` anchors only work on the site). The rendered site is at <https://doug.sh/docs/m0601-rs/>. To
+preview it locally (needs Hugo and Go; Hugo fetches the theme as a module):
 
 ```sh
-git submodule update --init --recursive   # the hugo-book theme
-cd docs && hugo server                    # http://localhost:1313/
+cd docs && hugo server                    # http://localhost:1313/docs/m0601-rs/
 ```

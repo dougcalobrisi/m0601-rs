@@ -6,16 +6,24 @@
 # `hugo server` overrides baseURL locally, so previews work regardless.
 baseURL = 'https://doug.sh/docs/m0601-rs/'
 title = 'm0601 — RS485 hub motor driver'
-theme = 'hugo-book'
 
 # Book theme wants clean, non-ugly URLs.
 disablePathToLower = true
+
+# The shared doug.sh docs look (github.com/dougcalobrisi/doug-sh-docs) over
+# hugo-book. Both are Hugo modules, pinned in go.mod; the component comes first
+# so its files win.
+[module]
+  [[module.imports]]
+    path = 'github.com/dougcalobrisi/doug-sh-docs'
+  [[module.imports]]
+    path = 'github.com/alex-shpak/hugo-book'
 
 [markup]
   [markup.goldmark.renderer]
     unsafe = true            # allow raw HTML in Markdown (used sparingly)
   [markup.highlight]
-    noClasses = false        # theme-driven syntax colors, light + dark
+    noClasses = false        # code colours from doug-sh-docs' CSS, light + dark
   [markup.tableOfContents]
     startLevel = 2
     endLevel = 3
@@ -25,11 +33,12 @@ disablePathToLower = true
   BookTheme = 'auto'
   BookToC = true
   BookLogo = ''
-  # "Edit this page" + repo links point at the real remote.
-  BookRepo = 'https://github.com/dougcalobrisi/m0601-rs'
-  BookEditPath = 'edit/main/docs/content'
+  # The menu is the docs/ section, as it was with hugo-book's default.
+  BookSection = 'docs'
+  # "Edit this page" points at the page's source on main.
+  BookEditLink = 'https://github.com/dougcalobrisi/m0601-rs/edit/main/docs/{{ .Path }}'
+  # A link to a page that does not exist fails the build.
+  BookPortableLinks = 'error'
   BookDateFormat = 'January 2, 2006'
   BookSearch = true
   BookComments = false
-  # The library API reference (rustdoc) lands here once Pages is wired up.
-  BookThemeColor = ''
