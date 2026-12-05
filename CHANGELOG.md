@@ -12,7 +12,7 @@ lockstep; `m0601-quad` is a sample and is not published.
 ### Changed
 
 - **The documentation site uses the shared doug.sh docs look.** It now imports
-  [doug-sh-docs](https://github.com/dougcalobrisi/doug-sh-docs) v0.2.0 and hugo-book
+  [doug-sh-docs](https://github.com/dougcalobrisi/doug-sh-docs) v0.2.1 and hugo-book
   v0.16.0 (was v0.14.0) as Hugo modules pinned in `docs/go.mod`, replacing the
   `docs/themes/hugo-book` submodule; building it needs Go, and no longer the extended
   Hugo. Every page keeps its URL and menu entry, and every section heading keeps its
