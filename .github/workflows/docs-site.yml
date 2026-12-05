@@ -7,12 +7,17 @@ name: Docs site
 # Publishes when docs land on main, and on demand. The push trigger is
 # path-filtered so a Rust-only commit does not rebuild the site; a manual
 # run can still be build-only to smoke-test a layout change without shipping.
+# Pull requests that touch the docs build the site without publishing it, so a
+# broken link fails the pull request rather than the deploy.
 on:
   push:
     branches: [main]
-    paths:
+    paths: &docs-paths
       - 'docs/**'
       - '.github/workflows/docs-site.yml'
+  pull_request:
+    branches: [main]
+    paths: *docs-paths
   workflow_dispatch:
     inputs:
       deploy:
@@ -20,18 +25,20 @@ on:
         type: boolean
         default: true
 
-# GITHUB_TOKEN needs `pages: write` + `id-token: write` for the Pages
-# deployment; everything else stays read-only.
+# The build only reads the repository. `pages: write` + `id-token: write`
+# for the Pages deployment are granted to the deploy job alone (below).
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
-# One live site, so one deploy at a time. In-progress runs finish rather than
-# being cancelled — a half-applied Pages deploy is worse than a slow one.
+# One live site, so one deploy at a time: runs that deploy share the `pages`
+# group, and in-progress ones finish rather than being cancelled — a
+# half-applied Pages deploy is worse than a slow one. A run that only builds
+# (a pull request, or a manual run with deploy unchecked or off main) has a
+# group of its own, so it never replaces a pending deploy; a newer push to a
+# pull request cancels its older build.
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ (github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy))) && 'pages' || format('docs-{0}-{1}', github.event_name, github.ref) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   # Keep in step with the Hugo floor in docs/README.md (0.158.0, hugo-book
@@ -53,11 +60,12 @@ jobs:
 
       # The theme (hugo-book) and the shared doug.sh look (doug-sh-docs) are
       # Hugo modules, pinned in docs/go.mod and docs/go.sum. Hugo needs Go to
-      # fetch them.
+      # fetch them. No Go cache: Hugo keeps modules in its own cache, not
+      # GOMODCACHE, so setup-go's would be empty; the two modules are small.
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: docs/go.mod
-          cache-dependency-path: docs/go.sum
+          cache: false
 
       # Hugo is fetched from the release tarball rather than apt (too old) or a
       # third-party action, and the checksum is verified: same reasoning as
@@ -87,17 +95,21 @@ jobs:
         working-directory: docs
         run: hugo --minify --printPathWarnings --panicOnWarning
 
+      # Only from main: a push there, or a manual run with deploy checked.
       - name: Upload artifact
-        if: github.event_name == 'push' || inputs.deploy
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy))
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: docs/public
 
   deploy:
     name: deploy
-    if: github.event_name == 'push' || inputs.deploy
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy))
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

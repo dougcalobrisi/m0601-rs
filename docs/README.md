@@ -57,7 +57,7 @@ need a matching doug-sh-docs release.
 
 ```sh
 cd docs
-hugo server        # live-reload at http://localhost:1313/
+hugo server        # live-reload at http://localhost:1313/docs/m0601-rs/
 ```
 
 ## Build
@@ -71,8 +71,10 @@ hugo --minify --printPathWarnings --panicOnWarning   # into docs/public/ (gitign
 
 The site lives in its own workflow, `.github/workflows/docs-site.yml`, separate
 from the Rust CI suite. It **deploys on every push to `main` that touches
-`docs/**` or the workflow file** (Rust-only commits skip it), and can also be
-run by hand via `workflow_dispatch` with a `deploy` checkbox (default on):
+`docs/**` or the workflow file** (Rust-only commits skip it). A pull request that
+touches the same paths builds the site without deploying it, so a broken link fails
+the pull request. It can also be run by hand via `workflow_dispatch` with a `deploy`
+checkbox (default on; a run from another branch than `main` never deploys):
 
 - **unchecked** — build only. Sets up Go, installs pinned Hugo (checksum-verified),
   and runs `hugo --minify --printPathWarnings --panicOnWarning`, so a missing

@@ -21,5 +21,5 @@ they open the right file on GitHub too (custom `{#id}` anchors only work on the 
 preview it locally (needs Hugo and Go; Hugo fetches the theme as a module):
 
 ```sh
-cd docs && hugo server                    # http://localhost:1313/
+cd docs && hugo server                    # http://localhost:1313/docs/m0601-rs/
 ```
