@@ -1,6 +1,8 @@
 ---
 title: info
 weight: 2
+movedAnchors:
+  info--config-plus-a-live-snapshot: "docs/cli/info/"
 ---
 
 ```sh

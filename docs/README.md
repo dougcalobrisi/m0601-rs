@@ -36,6 +36,10 @@ downloads them on the first build.
   `{#id}` anchors only work on the site), and a link to a page that does not exist
   fails the build (`BookPortableLinks = 'error'` in `hugo.toml`). Hugo does not check
   the `#anchor` part.
+- When a heading's id changes, list the old id under `movedAnchors` in the page's front
+  matter with its new place (`"#new-id"`, or a site path such as
+  `"docs/faq/#spins-then-stops"`), and links to the old id go on to it. Each page lists
+  the id of the `# Title` it used to start with, which now leads to the page itself.
 
 ## Moving to a new theme version
 

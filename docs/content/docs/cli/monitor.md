@@ -1,6 +1,8 @@
 ---
 title: monitor
 weight: 3
+movedAnchors:
+  monitor--continuous-telemetry: "docs/cli/monitor/"
 ---
 
 ```sh

@@ -1,6 +1,8 @@
 ---
 title: Crate examples
 weight: 1
+movedAnchors:
+  crate-examples: "docs/samples/examples/"
 ---
 
 Two files, with very different jobs. One is meant to be read and run; the other

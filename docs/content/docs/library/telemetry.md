@@ -1,6 +1,8 @@
 ---
 title: Telemetry
 weight: 4
+movedAnchors:
+  telemetry: "docs/library/telemetry/"
 ---
 
 Every frame the motor replies to carries telemetry, including drive frames — so a

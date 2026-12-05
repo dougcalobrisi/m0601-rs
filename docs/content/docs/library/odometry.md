@@ -1,6 +1,8 @@
 ---
 title: Odometry
 weight: 5
+movedAnchors:
+  odometry: "docs/library/odometry/"
 ---
 
 The motor's position reading is **single-turn absolute**: it tells you where in a

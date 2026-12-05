@@ -1,6 +1,8 @@
 ---
 title: Protocol reference
 weight: 80
+movedAnchors:
+  m0601-protocol--hardware-reference: "docs/protocol/"
 ---
 
 Everything this repo knows about the DFRobot **M0601** direct-drive hub motor,

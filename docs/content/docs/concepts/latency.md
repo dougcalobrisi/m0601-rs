@@ -1,6 +1,8 @@
 ---
 title: Latency
 weight: 5
+movedAnchors:
+  adapter-latency: "docs/concepts/latency/"
 ---
 
 Here's a failure that looks like a protocol problem but is really a USB one. You send

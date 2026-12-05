@@ -1,6 +1,8 @@
 ---
 title: Setpoint shaping
 weight: 65
+movedAnchors:
+  setpoint-shaping: "docs/concepts/setpoint-shaping/"
 ---
 
 There are four different things in this system that can be called "ramping," and

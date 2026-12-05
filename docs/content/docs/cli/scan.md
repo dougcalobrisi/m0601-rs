@@ -1,6 +1,8 @@
 ---
 title: scan
 weight: 1
+movedAnchors:
+  scan--find-motors-on-the-bus: "docs/cli/scan/"
 ---
 
 ```sh

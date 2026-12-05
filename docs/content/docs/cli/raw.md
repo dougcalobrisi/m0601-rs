@@ -1,6 +1,8 @@
 ---
 title: raw
 weight: 7
+movedAnchors:
+  raw--send-an-arbitrary-frame: "docs/cli/raw/"
 ---
 
 ```sh

@@ -1,6 +1,8 @@
 ---
 title: First spin
 weight: 20
+movedAnchors:
+  first-spin: "docs/tutorial/"
 ---
 
 This is the motor-on-the-bench walkthrough: from bare wires to a spinning wheel and

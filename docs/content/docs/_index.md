@@ -2,6 +2,8 @@
 title: Overview
 weight: 1
 bookFlatSection: false
+movedAnchors:
+  documentation: "docs/"
 ---
 
 Everything needed to drive the DFRobot M0601 hub motor with this repo, whether you're

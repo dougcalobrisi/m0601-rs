@@ -1,6 +1,8 @@
 ---
 title: Polling and the fail-safe
 weight: 1
+movedAnchors:
+  polling-and-the-fail-safe: "docs/concepts/polling-and-failsafe/"
 ---
 
 A drive command to an M0601 does not latch. Send "100 RPM" once and the wheel gives

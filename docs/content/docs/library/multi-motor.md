@@ -1,6 +1,8 @@
 ---
 title: Multi-motor bus
 weight: 6
+movedAnchors:
+  multi-motor-robots: "docs/library/multi-motor/"
 ---
 
 RS485 is multi-drop: every wheel shares one A/B pair, each answering to a unique

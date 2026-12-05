@@ -1,6 +1,8 @@
 ---
 title: Testing without hardware
 weight: 8
+movedAnchors:
+  testing-without-hardware: "docs/library/testing/"
 ---
 
 `M0601` and `Bus` are generic over a `Transport`, and one of the transports is a

@@ -1,6 +1,8 @@
 ---
 title: The bus
 weight: 2
+movedAnchors:
+  the-bus: "docs/concepts/the-bus/"
 ---
 
 RS485 is a two-wire, half-duplex, multi-drop bus. One differential pair (A/B) carries

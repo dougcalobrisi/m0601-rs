@@ -2,6 +2,8 @@
 title: Library
 weight: 50
 bookCollapseSection: true
+movedAnchors:
+  library-guide: "docs/library/"
 ---
 
 The `m0601` crate is the driver the CLI is built on. Everything the command-line

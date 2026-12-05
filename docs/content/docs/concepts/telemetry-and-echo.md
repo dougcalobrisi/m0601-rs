@@ -1,6 +1,8 @@
 ---
 title: Telemetry and echo
 weight: 3
+movedAnchors:
+  telemetry-and-echoes: "docs/concepts/telemetry-and-echo/"
 ---
 
 Two things make decoding a reply less obvious than reading ten bytes off the wire:

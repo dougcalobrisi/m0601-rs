@@ -1,6 +1,8 @@
 ---
 title: Modes
 weight: 3
+movedAnchors:
+  modes: "docs/library/modes/"
 ---
 
 The motor runs one control loop at a time, and the active mode decides how it reads

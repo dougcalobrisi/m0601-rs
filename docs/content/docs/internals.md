@@ -1,6 +1,8 @@
 ---
 title: Internals
 weight: 110
+movedAnchors:
+  internals: "docs/internals/"
 ---
 
 For contributors and the curious: how the crate is put together, and why it's shaped

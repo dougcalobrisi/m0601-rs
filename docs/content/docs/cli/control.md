@@ -1,6 +1,8 @@
 ---
 title: control
 weight: 4
+movedAnchors:
+  control--drive-from-the-keyboard: "docs/cli/control/"
 ---
 
 ```sh

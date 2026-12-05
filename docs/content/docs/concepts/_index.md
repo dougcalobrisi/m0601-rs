@@ -2,6 +2,8 @@
 title: Concepts
 weight: 70
 bookCollapseSection: true
+movedAnchors:
+  concepts--design-notes: "docs/concepts/"
 ---
 
 The CLI and library pages tell you *what* to do. This section is the *why* — the

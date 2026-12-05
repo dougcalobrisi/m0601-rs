@@ -1,6 +1,8 @@
 ---
 title: Getting started
 weight: 10
+movedAnchors:
+  getting-started: "docs/getting-started/"
 ---
 
 This page gets you built, wired, and permitted. If you'd rather learn by doing,

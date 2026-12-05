@@ -1,6 +1,8 @@
 ---
 title: Safety
 weight: 30
+movedAnchors:
+  safety: "docs/safety/"
 ---
 
 A direct-drive hub motor is not a hobby servo. There is **no gearbox** between the

@@ -2,6 +2,8 @@
 title: CLI
 weight: 40
 bookCollapseSection: true
+movedAnchors:
+  cli-reference: "docs/cli/"
 ---
 
 The `m0601` binary drives one motor (or, for `scan` and `set-id`, surveys the whole

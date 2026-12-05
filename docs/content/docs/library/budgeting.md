@@ -1,6 +1,8 @@
 ---
 title: Budgeting the wire
 weight: 7
+movedAnchors:
+  budgeting-the-wire: "docs/library/budgeting/"
 ---
 
 Every multi-motor loop eventually asks the same question: *will N wheels plus their

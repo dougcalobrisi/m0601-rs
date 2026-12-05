@@ -1,6 +1,8 @@
 ---
 title: drive
 weight: 5
+movedAnchors:
+  drive--hold-a-setpoint-scriptably: "docs/cli/drive/"
 ---
 
 ```sh

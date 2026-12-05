@@ -12,16 +12,16 @@ lockstep; `m0601-quad` is a sample and is not published.
 ### Changed
 
 - **The documentation site uses the shared doug.sh docs look.** It now imports
-  [doug-sh-docs](https://github.com/dougcalobrisi/doug-sh-docs) v0.1.0 and hugo-book
+  [doug-sh-docs](https://github.com/dougcalobrisi/doug-sh-docs) v0.2.0 and hugo-book
   v0.16.0 (was v0.14.0) as Hugo modules pinned in `docs/go.mod`, replacing the
   `docs/themes/hugo-book` submodule; building it needs Go, and no longer the extended
   Hugo. Every page keeps its URL and menu entry, and every section heading keeps its
   anchor. Pages no longer start with their own `# Title`: the theme prints the
-  front-matter title as the H1, so where a page's heading was longer than its menu
-  title (`` `drive` — hold a setpoint, scriptably ``, for one) it now reads as the menu
-  title, and the old H1 anchors are gone. Cross-references are relative `.md` links
-  instead of `relref`, so they also open the right file on GitHub; a link to a missing
-  page fails the build.
+  front-matter title as the H1, so where a page's heading was longer than its menu title
+  (`` `drive` — hold a setpoint, scriptably ``, for one) it now reads as the menu title.
+  Links to the old H1 anchors lead to the page itself (`movedAnchors`). Cross-references
+  are relative `.md` links instead of `relref`, so they also open the right file on
+  GitHub; a link to a missing page fails the build.
 
 ## [0.1.1] — 2026-08-21
 

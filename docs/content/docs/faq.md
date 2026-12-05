@@ -1,6 +1,8 @@
 ---
 title: FAQ & gotchas
 weight: 90
+movedAnchors:
+  faq--gotchas: "docs/faq/"
 ---
 
 The questions that come up once you're past "does it turn," most of them the kind you

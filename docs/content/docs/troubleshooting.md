@@ -1,6 +1,8 @@
 ---
 title: Troubleshooting
 weight: 100
+movedAnchors:
+  troubleshooting: "docs/troubleshooting/"
 ---
 
 Symptom on the left, the thing to check on the right. This page is deliberately just

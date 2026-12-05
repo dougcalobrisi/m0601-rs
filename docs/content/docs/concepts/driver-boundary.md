@@ -1,6 +1,8 @@
 ---
 title: The driver boundary
 weight: 6
+movedAnchors:
+  the-driver-boundary: "docs/concepts/driver-boundary/"
 ---
 
 This crate is a **motor driver**, not a robot framework. Knowing exactly where it

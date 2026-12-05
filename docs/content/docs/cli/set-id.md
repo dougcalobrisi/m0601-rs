@@ -1,6 +1,8 @@
 ---
 title: set-id
 weight: 6
+movedAnchors:
+  set-id--change-a-motors-address: "docs/cli/set-id/"
 ---
 
 ```sh

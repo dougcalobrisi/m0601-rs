@@ -2,6 +2,8 @@
 title: Sample code
 weight: 60
 bookCollapseSection: true
+movedAnchors:
+  sample-code: "docs/samples/"
 ---
 
 Runnable code that ships in this repository, in increasing order of size. Each one

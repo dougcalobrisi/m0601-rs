@@ -1,6 +1,8 @@
 ---
 title: Drive loops
 weight: 2
+movedAnchors:
+  drive-loops: "docs/library/drive-loops/"
 ---
 
 `drive_velocity`, `drive_current`, and `drive_position` each send **one frame** and

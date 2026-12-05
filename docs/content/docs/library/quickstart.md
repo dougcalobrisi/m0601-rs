@@ -1,6 +1,8 @@
 ---
 title: Quickstart
 weight: 1
+movedAnchors:
+  quickstart: "docs/library/quickstart/"
 ---
 
 The smallest useful program: open the port, ask the motor how it's doing, print it.

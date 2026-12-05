@@ -1,6 +1,8 @@
 ---
 title: m0601
 type: docs
+movedAnchors:
+  m0601: ""
 ---
 
 A Rust driver and command-line tool for the DFRobot **M0601** direct-drive hub

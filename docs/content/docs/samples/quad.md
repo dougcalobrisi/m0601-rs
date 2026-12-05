@@ -1,6 +1,8 @@
 ---
 title: m0601-quad
 weight: 2
+movedAnchors:
+  m0601-quad--the-four-wheel-reference-app: "docs/samples/quad/"
 ---
 
 `m0601-quad` drives four M0601 wheels as one skid-steer rover, and it is this repo's
