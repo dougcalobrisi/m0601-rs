@@ -2,3 +2,5 @@ github.com/alex-shpak/hugo-book v0.16.0 h1:9veKxTSbHfZBHrtarx2IMZPuL0Fm+Ztr6Rfmm
 github.com/alex-shpak/hugo-book v0.16.0/go.mod h1:3N2fYXAJzb31L13moUOXmPo2DC58VvQYJkGr9VniXfQ=
 github.com/dougcalobrisi/doug-sh-docs v0.2.1 h1:/Pe1jUhJYXZplPSkM/u0tHM7ObfStxvqPqZr3UBXoI4=
 github.com/dougcalobrisi/doug-sh-docs v0.2.1/go.mod h1:Gl9dKsflcv8LNwVIUhTKjYzbWnZqp2rh09xW1aVVT3c=
+github.com/dougcalobrisi/doug-sh-docs v0.3.0 h1:gIvAy0baM7BzluKW3Kceym3NKgWF3Hy9DyK31M8e5lM=
+github.com/dougcalobrisi/doug-sh-docs v0.3.0/go.mod h1:Gl9dKsflcv8LNwVIUhTKjYzbWnZqp2rh09xW1aVVT3c=
