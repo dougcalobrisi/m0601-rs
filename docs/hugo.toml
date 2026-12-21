@@ -7,6 +7,10 @@
 baseURL = 'https://doug.sh/docs/m0601-rs/'
 title = 'm0601 — RS485 hub motor driver'
 
+# No taxonomy pages: nothing here uses tags or categories, so /tags/ and
+# /categories/ were empty pages listed in the sitemap.
+disableKinds = ["taxonomy", "term"]
+
 # Book theme wants clean, non-ugly URLs.
 disablePathToLower = true
 
@@ -29,6 +33,8 @@ disablePathToLower = true
     endLevel = 3
 
 [params]
+  # The home page's <title>, written for search results (doug-sh-docs v0.3.0+).
+  HomeTitle = 'm0601: Rust Driver and CLI for the DFRobot M0601 Hub Motor'
   # 'auto' follows the reader's OS light/dark preference.
   BookTheme = 'auto'
   BookToC = true
