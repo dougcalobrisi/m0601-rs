@@ -68,7 +68,7 @@ hugo server        # live-reload at http://localhost:1313/docs/m0601-rs/
 
 ```sh
 cd docs
-hugo --minify --printPathWarnings --panicOnWarning   # into docs/public/ (gitignored)
+hugo --cleanDestinationDir --minify --printPathWarnings --panicOnWarning   # into docs/public/ (gitignored)
 cd ..
 python3 scripts/check-docs-links.py docs/public --hugo-config docs/hugo.toml --published-urls docs/published-urls.txt
 ```

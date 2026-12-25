@@ -23,7 +23,7 @@ lockstep; `m0601-quad` is a sample and is not published.
   are relative `.md` links instead of `relref`, so they also open the right file on
   GitHub; a link to a missing page fails the build.
 - **The docs build checks every link and page address.** `scripts/check-docs-links.py`
-  fails it on a missing `#anchor` or file, and when a page listed in
+  fails it on a link to a missing `#anchor`, and when a page listed in
   `docs/published-urls.txt` moves or goes without a redirect.
 
 ## [0.1.1] — 2026-08-21
