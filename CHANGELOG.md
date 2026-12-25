@@ -22,6 +22,9 @@ lockstep; `m0601-quad` is a sample and is not published.
   Links to the old H1 anchors lead to the page itself (`movedAnchors`). Cross-references
   are relative `.md` links instead of `relref`, so they also open the right file on
   GitHub; a link to a missing page fails the build.
+- **The docs build checks every link and page address.** `scripts/check-docs-links.py`
+  fails it on a link to a missing `#anchor`, and when a page listed in
+  `docs/published-urls.txt` moves or goes without a redirect.
 
 ## [0.1.1] — 2026-08-21
 
