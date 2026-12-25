@@ -14,6 +14,7 @@ on:
     branches: [main]
     paths: &docs-paths
       - 'docs/**'
+      - 'scripts/check-docs-links.py'
       - '.github/workflows/docs-site.yml'
   pull_request:
     branches: [main]
@@ -94,6 +95,11 @@ jobs:
       - name: Build site
         working-directory: docs
         run: hugo --minify --printPathWarnings --panicOnWarning
+
+      # Hugo checks that a linked page exists, never that its #anchor does. The
+      # list makes a page moved or removed without an alias fail here.
+      - name: Check internal links, resources, anchors and published URLs
+        run: python3 scripts/check-docs-links.py docs/public --hugo-config docs/hugo.toml --published-urls docs/published-urls.txt
 
       # Only from main: a push there, or a manual run with deploy checked.
       - name: Upload artifact

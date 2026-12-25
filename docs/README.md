@@ -35,7 +35,11 @@ downloads them on the first build.
   not with `relref`. The links then also open the right file on GitHub (custom
   `{#id}` anchors only work on the site), and a link to a page that does not exist
   fails the build (`BookPortableLinks = 'error'` in `hugo.toml`). Hugo does not check
-  the `#anchor` part.
+  the `#anchor` part; `scripts/check-docs-links.py` does, on the built site.
+- A page that moves keeps its old URL in `aliases:` in its front matter, and a page that
+  is removed leaves its URL in the `aliases:` of the nearest page. `published-urls.txt`
+  lists every page URL ever published; the check fails if one is missing or a new page is
+  not listed. Delete a line only to retire a URL on purpose.
 - When a heading's id changes, list the old id under `movedAnchors` in the page's front
   matter with its new place (`"#new-id"`, or a site path such as
   `"docs/faq/#spins-then-stops"`), and links to the old id go on to it. Each page lists
@@ -65,20 +69,25 @@ hugo server        # live-reload at http://localhost:1313/docs/m0601-rs/
 ```sh
 cd docs
 hugo --minify --printPathWarnings --panicOnWarning   # into docs/public/ (gitignored)
+cd ..
+python3 scripts/check-docs-links.py docs/public --hugo-config docs/hugo.toml --published-urls docs/published-urls.txt
 ```
+
+The link check needs Python 3.10 or later and nothing else.
 
 ## CI and deployment
 
 The site lives in its own workflow, `.github/workflows/docs-site.yml`, separate
 from the Rust CI suite. It **deploys on every push to `main` that touches
-`docs/**` or the workflow file** (Rust-only commits skip it). A pull request that
+`docs/**`, `scripts/check-docs-links.py` or the workflow file** (Rust-only commits skip it). A pull request that
 touches the same paths builds the site without deploying it, so a broken link fails
 the pull request. It can also be run by hand via `workflow_dispatch` with a `deploy`
 checkbox (default on; a run from another branch than `main` never deploys):
 
 - **unchecked** — build only. Sets up Go, installs pinned Hugo (checksum-verified),
   and runs `hugo --minify --printPathWarnings --panicOnWarning`, so a missing
-  layout or a broken link fails the build instead of shipping quietly.
+  layout or a broken link fails the build instead of shipping quietly. Then runs
+  `scripts/check-docs-links.py`.
 - **checked** — the same build, then deploys `docs/public/` to GitHub Pages via
   `actions/deploy-pages`.
 

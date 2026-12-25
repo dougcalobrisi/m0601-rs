@@ -1,0 +1,42 @@
+# Every page URL this site has ever published, relative to its base URL.
+# When a page moves or is removed, keep its line and put its URL in the `aliases:` of the page that
+# replaces it. Add a line for each new page. Delete a line only to retire a URL on purpose: it will
+# answer 404.
+# scripts/check-docs-links.py compares this list with the built site (docs-site.yml).
+/
+/docs/
+/docs/cli/
+/docs/cli/control/
+/docs/cli/drive/
+/docs/cli/info/
+/docs/cli/monitor/
+/docs/cli/raw/
+/docs/cli/scan/
+/docs/cli/set-id/
+/docs/concepts/
+/docs/concepts/driver-boundary/
+/docs/concepts/latency/
+/docs/concepts/polling-and-failsafe/
+/docs/concepts/setpoint-shaping/
+/docs/concepts/stopping-safely/
+/docs/concepts/telemetry-and-echo/
+/docs/concepts/the-bus/
+/docs/faq/
+/docs/getting-started/
+/docs/internals/
+/docs/library/
+/docs/library/budgeting/
+/docs/library/drive-loops/
+/docs/library/modes/
+/docs/library/multi-motor/
+/docs/library/odometry/
+/docs/library/quickstart/
+/docs/library/telemetry/
+/docs/library/testing/
+/docs/protocol/
+/docs/safety/
+/docs/samples/
+/docs/samples/examples/
+/docs/samples/quad/
+/docs/troubleshooting/
+/docs/tutorial/
